@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091019">
+  <title>估波王｜聲威足球會</title>
+  <link rel="icon" href="../assets/sw-logo.png">
+  <link rel="stylesheet" href="dashboard.css">
+  <script type="module" src="dashboard.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到內容</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/sw-logo.png" width="42" height="42" alt="">
+        <span><strong>聲威足球會</strong><small>SING WAI FOOTBALL CLUB</small></span>
+      </a>
+      <a class="home-link" href="../index.html">← <span>返回球會首頁</span></a>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="pitch" aria-hidden="true"><i></i><b></b><span></span></div>
+      <div class="hero-content">
+        <p class="eyebrow"><i></i> EPL PREDICTION CENTRE</p>
+        <h1 id="page-title">估波王<span>。</span></h1>
+        <p class="hero-subtitle">英超預測分析中心</p>
+        <p class="hero-description">一眼睇晒今輪心水、比分分佈同球友點揀。</p>
+      </div>
+      <div class="hero-meta"><span id="week"></span><span class="demo">虛構示範</span></div>
+    </section>
+    <nav class="jump" aria-label="本頁導覽">
+      <a href="#matches">賽事分析</a><a href="#players">球友比較</a><a href="#weekly">今輪焦點</a><a href="#reports">文字報告</a>
+    </nav>
+    <section class="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title" class="sr-only">今輪概覽</h2>
+      <div class="metric"><span>預測完成率</span><strong id="completion"></strong><progress id="progress" aria-label="預測完成率"></progress></div>
+      <div class="metric"><span>已交預測</span><strong id="submitted"></strong><small>按每場每人計算</small></div>
+      <div class="metric"><span>入選賽事</span><strong id="match-count"></strong><small>今輪估波王</small></div>
+      <div class="metric"><span>交齊嘅球友</span><strong id="player-count"></strong><small>已交齊所有賽事預測</small></div>
+    </section>
+    <section id="matches" class="section">
+      <div class="section-heading"><div><p class="eyebrow">MATCH CENTRE</p><h2>賽事分析</h2></div></div>
+      <div id="match-options" class="match-options" role="tablist" aria-label="選擇賽事"></div>
+      <div id="match-panel" role="tabpanel" tabindex="0">
+        <div class="match-heading"><h3 id="match-name"></h3><p id="match-count-label"></p></div>
+        <div class="charts">
+          <article class="panel">
+            <p class="eyebrow">1X2 DISTRIBUTION</p><h3>主和客分佈</h3>
+            <div id="distribution"></div>
+            <div class="popular"><h4>最熱門比分</h4><div id="popular"></div></div>
+          </article>
+          <article class="panel heat-panel">
+            <p class="eyebrow">EXACT SCORE</p><h3>比分熱圖</h3>
+            <div id="heatmap" class="table-scroll"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="players" class="section">
+      <div class="section-heading"><div><p class="eyebrow">PLAYER PREDICTIONS</p><h2>球友比較</h2></div></div>
+      <div class="player-layout">
+        <article class="panel">
+          <p class="marker-note"><code>$</code> 同 <code>@</code> 按原樣顯示。</p>
+          <div id="matrix" class="table-scroll"></div>
+        </article>
+        <article class="panel player-panel">
+          <label for="player"><strong>球友個人分析</strong></label>
+          <select id="player"></select>
+          <div id="player-detail" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+    <section id="weekly" class="section">
+      <div class="section-heading weekly-heading">
+        <div><p class="eyebrow">WEEKLY ROUND-UP</p><h2>今輪焦點</h2></div>
+        <button id="copy" class="copy" type="button">複製週報畀 Signal</button>
+      </div>
+      <p id="copy-status" class="copy-status" role="status"></p>
+      <textarea id="manual-copy" aria-label="今輪週報" readonly hidden></textarea>
+      <div class="weekly-grid">
+        <article class="panel"><h3>今輪搞笑獎</h3><ul id="awards"></ul></article>
+        <article class="panel commentary"><p class="eyebrow">C傅講波</p><h3>今輪點睇？</h3><p id="commentary"></p></article>
+      </div>
+    </section>
+    <section id="reports" class="section panel reports">
+      <p class="eyebrow">REPORT ARCHIVE</p><h2>文字報告</h2>
+      <p>呢度預留畀賽前推介、賽後評語、每輪週報同估波提示。</p>
+    </section>
+  </main>
+  <footer class="shell footer"><span>聲威足球會 · 估波王</span><span>全部預測及球友代號均為虛構示範</span></footer>
+</body>
+</html>
