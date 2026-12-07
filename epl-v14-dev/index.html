@@ -215,7 +215,7 @@ header{position:relative;z-index:40;isolation:isolate}
 .score-matrix .distribution .dist-name{font-size:10px}
 .score-matrix .distribution .dist-heart,.score-matrix .distribution .dist-side,.score-matrix .hit-distribution .dist-ace .dist-heart{width:10px;height:10px;font-size:9px;line-height:10px;padding:0}
 .fixture-action-dialog{max-width:440px;width:calc(100% - 24px);max-height:85dvh;overflow:auto}.fixture-action-form{display:grid;gap:10px;margin-top:12px}.fixture-options{display:grid;gap:6px;max-height:45dvh;overflow:auto}.fixture-option{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:8px;padding:10px;cursor:pointer}.fixture-option input{width:18px;height:18px;flex:none;margin:0}.fixture-date-field{display:grid;gap:4px}.fixture-action-form input[type=date],.fixture-action-form input[type=time],.fixture-action-form textarea{width:100%;box-sizing:border-box}.kickoff-override{font-size:12px;padding:4px 8px}.calendar-event.unknown .cal-time{white-space:normal;overflow-wrap:anywhere;font-size:9px}.calendar-event.unknown{border:1px dashed var(--border)}.calendar-event.unselected{border:1px dashed var(--border);background:transparent;color:var(--muted);text-align:center}.calendar-event.unselected .cal-time{white-space:normal;overflow-wrap:anywhere;text-align:center}.cal-chooser,.cal-unselected-label{display:block;text-align:center;line-height:1.2}.cal-chooser{font-weight:800;color:var(--ink)}.cal-unselected-label{font-size:9px;margin-top:2px}.danger-fixture-reset{background:#b74444!important;color:#fff!important}.batch-slot{display:grid;gap:5px;padding:9px;border:1px solid var(--border);border-radius:8px}.batch-slot select{width:100%;min-width:0;box-sizing:border-box}.batch-slot p{margin:0}.fixture-action-dialog .batch-slot select{font-size:16px}
-/* V1.4.7.3: compact, consistent match metadata and action buttons. */
+/* V1.4.8: compact, consistent match metadata and action buttons. */
 .fixture-detail .detail-meta{gap:4px 10px;align-items:center;justify-content:center;flex-wrap:wrap}
 .fixture-detail .detail-meta-info,.fixture-detail .detail-meta-actions{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;min-width:0}
 .fixture-detail .detail-meta-info .detail-note,.fixture-detail .detail-meta-info>span{font-size:12px;line-height:1.35;margin:0}
@@ -224,7 +224,7 @@ header{position:relative;z-index:40;isolation:isolate}
 .fixture-detail .detail-batch{margin-top:4px}
 @media(max-width:400px){.fixture-detail .detail-meta-actions>button{min-width:0}.fixture-detail .detail-meta{gap:4px 8px}}
 
-/* V1.4.7.3: one match information row, one action row, consistent pencil column. */
+/* V1.4.8: one match information row, one action row, consistent pencil column. */
 .fixture-detail .detail-meta{display:block;margin:5px 0}
 .fixture-detail .detail-meta-info{gap:6px;justify-content:center;align-items:center}
 .fixture-detail .detail-meta-separator{color:var(--muted)}
@@ -240,7 +240,7 @@ header{position:relative;z-index:40;isolation:isolate}
 #picksView .fixture-list-wrap,#picksView .fixture-detail,#picksView .score-matrix{touch-action:pan-y pinch-zoom}
 #picksView .fixture-detail dialog{touch-action:auto}
 
-/* V1.4.7.3 prediction statistics */
+/* V1.4.8 prediction statistics */
 
 .score-tabs:has([data-score-view=stats]) button{min-width:0;padding:5px 4px;font-size:12px}
 :is(#scorePanel,#statsPanel)[data-score-mode=stats] .score-title{margin:6px 0 2px}
@@ -258,7 +258,7 @@ header{position:relative;z-index:40;isolation:isolate}
 :is(#scoreControls,#statsControls):has(select[aria-label="統計範圍"]){display:flex;gap:6px;flex-wrap:wrap}
 :is(#scoreControls,#statsControls):has(select[aria-label="統計範圍"]) select{flex:1 1 130px;min-width:0;font-size:12px}
 
-/* V1.4.7.3 visual-first statistics */
+/* V1.4.8 visual-first statistics */
 .stats-sections,.stats-filter-tabs{display:flex;gap:4px;margin:7px 0;flex-wrap:wrap}
 .stats-sections button,.stats-filter-tabs button{flex:1;min-width:0;padding:5px 3px;min-height:34px;font-size:12px;background:var(--control);color:var(--control-ink);white-space:nowrap}
 .stats-sections button[aria-pressed=true],.stats-filter-tabs button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
@@ -294,7 +294,7 @@ header{position:relative;z-index:40;isolation:isolate}
 .profile-style-link{flex:1;min-width:0;white-space:normal;padding:4px 2px;background:transparent;color:var(--ink);font-size:11px;min-height:30px}
 .profile-style-link.home{color:var(--home)}.profile-style-link.draw{color:var(--draw)}.profile-style-link.away{color:var(--away)}
 
-/* V1.4.7.3 heatmap */
+/* V1.4.8 heatmap */
 .heat-toolbar{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:7px 0;font-size:13px}
 .heat-toolbar button{min-height:32px;min-width:40px;padding:4px 9px}
 .heat-grid{display:grid;gap:5px;touch-action:pan-y pinch-zoom}
@@ -316,7 +316,7 @@ header{position:relative;z-index:40;isolation:isolate}
 .heat-streak-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0}.heat-streak-cards .stats-card{background:var(--control);color:var(--ink);min-height:68px}.heat-streak-cards .stats-card[aria-pressed=true]{outline:2px solid var(--accent)}.heat-streak-list{display:grid;gap:4px}
 @media(max-width:340px){.heat-row{grid-template-columns:34px repeat(var(--heat-cols),minmax(0,1fr));gap:3px}.heat-group{gap:1px}.heat-cell{font-size:9px}}
 
-/* V1.4.7.3 head-to-head comparisons */
+/* V1.4.8 head-to-head comparisons */
 .versus-names{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:8px;margin:8px 0;font-size:18px}
 .versus-a{color:var(--chart6)}.versus-b{color:var(--chart1)}.versus-draw{color:var(--muted)}
 .versus-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:7px 0}
@@ -366,7 +366,7 @@ header{position:relative;z-index:40;isolation:isolate}
 #honour-evidence{scroll-margin-top:75px;margin-top:12px}
 @media(min-width:720px){.honour-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-/* V1.4.7.3 independent Data King */
+/* V1.4.8 independent Data King */
 .stats-category-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:3px 0 8px}
 .stats-category-tabs button{min-width:0;background:var(--control);color:var(--control-ink);font-size:13px;min-height:36px;padding:6px 4px}
 .stats-category-tabs button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
@@ -415,9 +415,32 @@ header{position:relative;z-index:40;isolation:isolate}
 .score-group-compact button{min-width:0;padding:6px 3px;font-size:12px}
 #scoreControls .score-history-select{box-sizing:border-box;width:100%;min-width:0;min-height:38px;padding:6px 4px;font-size:12px;font-weight:600;border-radius:8px;background:var(--raised);color:var(--ink);border:1px solid var(--border);text-align:center}
 #scoreControls .score-history-select.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-</style></head><body><main><header><div class="brand"><img src="../assets/sw-logo.png" alt="聲威"><div class="brand-copy"><h1>估波王</h1><span id="powerModeBadge" class="power-mode-badge" hidden>管理模式</span><small>V1.4.7.3 · DEV</small></div></div><div class="header-tools"><button id="refresh" class="theme-toggle refresh-icon" type="button" aria-label="刷新資料" title="刷新資料" hidden disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-2 7.5M20 4v6h-6"/></svg></button><button id="themeToggle" class="theme-toggle" type="button" aria-label="切換明暗模式">☀</button><div class="header-account"><button id="login" class="login-button" aria-label="使用 Google 登入" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21v-2a7.5 7.5 0 0 1 15 0v2"/></svg><span>登入</span></button><details id="accountMenu" class="account-menu" hidden><summary aria-label="玩家帳戶及選單"><span class="account-avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21v-2a7.5 7.5 0 0 1 15 0v2"/></svg></span><b id="player">驗證中…</b><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="account-dropdown"><p id="status" role="status" class="muted">正在載入登入功能…</p><button id="accountSettings" class="secondary">設定</button><button id="logout" class="secondary" hidden>登出</button></div></details></div></div></header><p id="msg" role="status" aria-live="polite"></p><div id="homeView"><section><div class="heading-row"><h2 id="homeTitle">本週概覽</h2><button id="goPicks">去估波</button></div><div id="homeContent"><p class="muted">登入後顯示本週賽事及個人估波進度。</p></div></section></div><div id="picksView" hidden><section id="navigation" hidden><div class="fixture-tabs" role="group" aria-label="英超賽事分類"><button data-fixture-mode="calendar">賽程</button><button data-fixture-mode="week">本週</button><button data-fixture-mode="upcoming">未開波</button><button data-fixture-mode="settled">完咗場</button></div><div id="weekTools"><div class="row week-controls"><button id="prev" class="secondary" aria-label="上一週">‹</button><select id="week" aria-label="賽週" style="font:inherit;padding:12px;border:1px solid #64748b;border-radius:8px;background:#101a29;color:white"></select><button id="next" class="secondary" aria-label="下一週">›</button><button id="currentWeek" class="secondary">本週</button></div><div class="fixture-switch row space"><p id="weekInfo" class="muted"></p><div class="view-switch" role="group" aria-label="列表或比較"><button data-layout="list">☷ 列表</button><button data-layout="matrix">▦ 比較</button></div></div></div><small id="loadedAt"></small></section><div id="games"></div></div><div id="rankView" hidden><section><div class="score-tabs" role="group" aria-label="積分模式"><button data-score-view="rank">排名</button><button data-score-view="trend">走勢</button><button data-score-view="player">名家</button></div><div id="scoreControls" class="row"></div><div id="scorePanel"><p class="muted">登入後載入積分。</p></div></section></div><div id="statsView" hidden><section><div class="heading-row"><h2>數據王</h2></div><div id="statsControls" class="row"></div><div id="statsPanel" data-score-mode="stats"><p class="muted">登入後載入數據王。</p></div></section></div><section id="coachView" class="future" hidden><h2>C傅專區</h2><p class="muted">尚未接駁 C傅推介及戰報。現有 AppSheet 及排程不受影響。</p></section><div id="moreView" hidden><section><div class="heading-row"><h2>揀波輪值</h2><small id="roleInfo">未驗證</small></div><div id="rotationContent"><p class="muted">登入後顯示揀波輪值。</p></div></section><section><h2>設定</h2><div id="powerModeSetting" class="power-mode-setting" hidden><label class="power-mode-toggle"><span><strong>Power User 模式</strong><small id="powerModeHint">關閉 · 普通玩家介面</small></span><input id="powerModeToggle" type="checkbox" role="switch" aria-label="啟用 Power User 模式" disabled></label></div><div class="theme-settings"><span>外觀</span><button type="button" class="secondary" id="themeSetting">切換明暗模式</button></div><label for="tzSelect" style="margin-top:12px">時區</label><select id="tzSelect"><option value="Asia/Hong_Kong">香港時間（預設）</option><option value="Europe/London">英國時間</option><option value="auto">跟隨裝置</option></select><p id="tzHint" class="muted"></p><p class="muted">只改顯示時間，不影響賽週及截止時間。</p></section><section><h2>技術資料</h2><div id="apiSettingsSlot"><details open id="settings"><summary>DEV API 連線設定</summary><p class="muted">首次貼上原有 /exec URL；之後在此瀏覽器自動記住並連線。只接受已核對的 DEV endpoint。</p><input id="endpoint" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec"><button id="load" style="margin-top:12px" disabled>載入全季</button></details></div><details id="timingBox" hidden><summary id="timingSummary">API 耗時</summary><p id="timingDetail" class="muted"></p></details><p id="oddsTime" class="muted"></p><small>Frontend V1.4.7.3 · Backend V1.3.0 · DEV（需部署）</small><details class="technical-notice"><summary>使用及同步說明</summary><p>只使用 DEV 副本。賠率為副本最近儲存的快照，並非即時。獲授權玩家可查看所有皇牌及私片標記。Player 只可修改自己的未截止心水；Power User 預設使用普通玩家介面，需在設定主動開啟管理模式。特殊修改必須提供原因並記錄 Audit Log。重新登入或重開頁面會關閉管理模式。此瀏覽器可保留登入及 DEV URL；共用裝置請登出。全季資料只保留於頁面記憶體，切週及篩選不發出 API 請求。手動刷新或返回前景且快照超過15分鐘才重新載入。同步期間請保持網頁開啟。</p></details></section></div></main><nav class="nav" aria-label="主選單"><button data-page="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='m3 10 9-7 9 7v10H3z'/><path d='M9 20v-7h6v7'/></svg>首頁</button><button data-page="picks" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx='12' cy='12' r='9'/><path d='m12 7 4 3-1 5H9l-1-5zM12 7V3M16 10l5-2M15 15l3 5M9 15l-3 5M8 10 3 8'/></svg>英超</button><button data-page="rank" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M8 21V10H3v11zM14 21V3H9v18zM21 21V14h-5v7z'/></svg>積分榜</button><button data-page="stats" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M6 15l5-5 4 3 6-7"/><circle cx="6" cy="15" r=".7"/><circle cx="11" cy="10" r=".7"/><circle cx="15" cy="13" r=".7"/><circle cx="21" cy="6" r=".7"/></svg>數據王</button><button data-page="coach" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M3 4h18v13H9l-6 4zM7 9h10M7 13h7'/></svg>C傅</button><button data-page="more" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx='5' cy='12' r='1'/><circle cx='12' cy='12' r='1'/><circle cx='19' cy='12' r='1'/></svg>更多</button></nav><script type="module">
+
+/* V1.4.8 compact result / prediction exact-score matrix */
+.score-dist-player{display:block;width:100%;max-width:180px;min-height:34px;background:var(--control);color:var(--ink);border:1px solid var(--border);border-radius:7px;font:inherit;font-size:12px;padding:5px 8px}
+.score-dist-wrap{max-width:440px;margin:7px auto;overflow-x:auto}
+.score-dist-axis{display:block;text-align:center;font-size:11px}
+#statsPanel .score-dist-matrix{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:3px;font-size:12px;margin:0}
+#statsPanel .score-dist-matrix th,#statsPanel .score-dist-matrix td{border:0;text-align:center;padding:0}
+#statsPanel .score-dist-matrix th:first-child{width:36px}
+#statsPanel .score-dist-cell{display:grid;place-items:center;width:100%;height:auto;aspect-ratio:1.18;min-height:26px;min-width:0;padding:0;border:1px solid var(--line);border-radius:5px;background:var(--control);color:var(--muted);font-size:clamp(11px,3vw,15px);font-variant-numeric:tabular-nums}
+#statsPanel .score-dist-cell:not(:disabled){color:var(--ink);background:color-mix(in srgb,var(--dist-color) calc(var(--strength,0)*100%),var(--surface))}
+.score-dist-cell.home{--dist-color:var(--home-solid)}.score-dist-cell.draw{--dist-color:var(--draw-solid)}.score-dist-cell.away{--dist-color:var(--away-solid)}.score-dist-cell.mixed{--dist-color:#737b85}
+#statsPanel .score-dist-cell.strong-fill:not(:disabled){color:white}
+#statsPanel .score-dist-cell[aria-pressed=true],.score-dist-bar[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:-2px}
+.score-dist-legend{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0}
+.score-dist-legend>span{display:flex;align-items:center;gap:4px}
+.score-dist-bars{display:grid;gap:3px}
+.score-dist-bar{display:grid;grid-template-columns:37px minmax(0,1fr) auto 58px;align-items:center;gap:5px;min-height:34px;padding:4px;background:transparent;color:var(--ink);font-size:12px;text-align:left;border-bottom:1px solid var(--line);border-radius:4px}
+.score-dist-bar small{text-align:right;font-size:10px;color:var(--muted)}
+.score-dist-track{display:block;height:13px;background:var(--control);border-radius:4px;overflow:hidden}
+.score-dist-track i{display:block;height:100%;border-radius:4px}
+.score-dist-track .home{background:var(--home-solid)}.score-dist-track .draw{background:var(--draw-solid)}.score-dist-track .away{background:var(--away-solid)}
+.score-dist-more{display:block;margin:6px auto;font-size:12px;min-height:30px;padding:4px 10px}
+.score-dist-evidence{display:flex;gap:5px 12px;flex-wrap:wrap;justify-content:center;font-size:12px}
+</style></head><body><main><header><div class="brand"><img src="../assets/sw-logo.png" alt="聲威"><div class="brand-copy"><h1>估波王</h1><span id="powerModeBadge" class="power-mode-badge" hidden>管理模式</span><small>V1.4.8 · DEV</small></div></div><div class="header-tools"><button id="refresh" class="theme-toggle refresh-icon" type="button" aria-label="刷新資料" title="刷新資料" hidden disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-2 7.5M20 4v6h-6"/></svg></button><button id="themeToggle" class="theme-toggle" type="button" aria-label="切換明暗模式">☀</button><div class="header-account"><button id="login" class="login-button" aria-label="使用 Google 登入" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21v-2a7.5 7.5 0 0 1 15 0v2"/></svg><span>登入</span></button><details id="accountMenu" class="account-menu" hidden><summary aria-label="玩家帳戶及選單"><span class="account-avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21v-2a7.5 7.5 0 0 1 15 0v2"/></svg></span><b id="player">驗證中…</b><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="account-dropdown"><p id="status" role="status" class="muted">正在載入登入功能…</p><button id="accountSettings" class="secondary">設定</button><button id="logout" class="secondary" hidden>登出</button></div></details></div></div></header><p id="msg" role="status" aria-live="polite"></p><div id="homeView"><section><div class="heading-row"><h2 id="homeTitle">本週概覽</h2><button id="goPicks">去估波</button></div><div id="homeContent"><p class="muted">登入後顯示本週賽事及個人估波進度。</p></div></section></div><div id="picksView" hidden><section id="navigation" hidden><div class="fixture-tabs" role="group" aria-label="英超賽事分類"><button data-fixture-mode="calendar">賽程</button><button data-fixture-mode="week">本週</button><button data-fixture-mode="upcoming">未開波</button><button data-fixture-mode="settled">完咗場</button></div><div id="weekTools"><div class="row week-controls"><button id="prev" class="secondary" aria-label="上一週">‹</button><select id="week" aria-label="賽週" style="font:inherit;padding:12px;border:1px solid #64748b;border-radius:8px;background:#101a29;color:white"></select><button id="next" class="secondary" aria-label="下一週">›</button><button id="currentWeek" class="secondary">本週</button></div><div class="fixture-switch row space"><p id="weekInfo" class="muted"></p><div class="view-switch" role="group" aria-label="列表或比較"><button data-layout="list">☷ 列表</button><button data-layout="matrix">▦ 比較</button></div></div></div><small id="loadedAt"></small></section><div id="games"></div></div><div id="rankView" hidden><section><div class="score-tabs" role="group" aria-label="積分模式"><button data-score-view="rank">排名</button><button data-score-view="trend">走勢</button><button data-score-view="player">名家</button></div><div id="scoreControls" class="row"></div><div id="scorePanel"><p class="muted">登入後載入積分。</p></div></section></div><div id="statsView" hidden><section><div class="heading-row"><h2>數據王</h2></div><div id="statsControls" class="row"></div><div id="statsPanel" data-score-mode="stats"><p class="muted">登入後載入數據王。</p></div></section></div><section id="coachView" class="future" hidden><h2>C傅專區</h2><p class="muted">尚未接駁 C傅推介及戰報。現有 AppSheet 及排程不受影響。</p></section><div id="moreView" hidden><section><div class="heading-row"><h2>揀波輪值</h2><small id="roleInfo">未驗證</small></div><div id="rotationContent"><p class="muted">登入後顯示揀波輪值。</p></div></section><section><h2>設定</h2><div id="powerModeSetting" class="power-mode-setting" hidden><label class="power-mode-toggle"><span><strong>Power User 模式</strong><small id="powerModeHint">關閉 · 普通玩家介面</small></span><input id="powerModeToggle" type="checkbox" role="switch" aria-label="啟用 Power User 模式" disabled></label></div><div class="theme-settings"><span>外觀</span><button type="button" class="secondary" id="themeSetting">切換明暗模式</button></div><label for="tzSelect" style="margin-top:12px">時區</label><select id="tzSelect"><option value="Asia/Hong_Kong">香港時間（預設）</option><option value="Europe/London">英國時間</option><option value="auto">跟隨裝置</option></select><p id="tzHint" class="muted"></p><p class="muted">只改顯示時間，不影響賽週及截止時間。</p></section><section><h2>技術資料</h2><div id="apiSettingsSlot"><details open id="settings"><summary>DEV API 連線設定</summary><p class="muted">首次貼上原有 /exec URL；之後在此瀏覽器自動記住並連線。只接受已核對的 DEV endpoint。</p><input id="endpoint" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec"><button id="load" style="margin-top:12px" disabled>載入全季</button></details></div><details id="timingBox" hidden><summary id="timingSummary">API 耗時</summary><p id="timingDetail" class="muted"></p></details><p id="oddsTime" class="muted"></p><small>Frontend V1.4.8 · Backend V1.3.0 · DEV（需部署）</small><details class="technical-notice"><summary>使用及同步說明</summary><p>只使用 DEV 副本。賠率為副本最近儲存的快照，並非即時。獲授權玩家可查看所有皇牌及私片標記。Player 只可修改自己的未截止心水；Power User 預設使用普通玩家介面，需在設定主動開啟管理模式。特殊修改必須提供原因並記錄 Audit Log。重新登入或重開頁面會關閉管理模式。此瀏覽器可保留登入及 DEV URL；共用裝置請登出。全季資料只保留於頁面記憶體，切週及篩選不發出 API 請求。手動刷新或返回前景且快照超過15分鐘才重新載入。同步期間請保持網頁開啟。</p></details></section></div></main><nav class="nav" aria-label="主選單"><button data-page="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='m3 10 9-7 9 7v10H3z'/><path d='M9 20v-7h6v7'/></svg>首頁</button><button data-page="picks" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx='12' cy='12' r='9'/><path d='m12 7 4 3-1 5H9l-1-5zM12 7V3M16 10l5-2M15 15l3 5M9 15l-3 5M8 10 3 8'/></svg>英超</button><button data-page="rank" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M8 21V10H3v11zM14 21V3H9v18zM21 21V14h-5v7z'/></svg>積分榜</button><button data-page="stats" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M6 15l5-5 4 3 6-7"/><circle cx="6" cy="15" r=".7"/><circle cx="11" cy="10" r=".7"/><circle cx="15" cy="13" r=".7"/><circle cx="21" cy="6" r=".7"/></svg>數據王</button><button data-page="coach" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M3 4h18v13H9l-6 4zM7 9h10M7 13h7'/></svg>C傅</button><button data-page="more" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx='5' cy='12' r='1'/><circle cx='12' cy='12' r='1'/><circle cx='19' cy='12' r='1'/></svg>更多</button></nav><script type="module">
 const $=id=>document.getElementById(id),login=$('login'),logout=$('logout'),load=$('load'),games=$('games');
-let powerMode=false;let busy=false,saving=false,needsReload=false,snapshot=null,session=0,selectedWeek=null,filter='all',pending=null;let fixtureMode='week',fixtureLayout='list',matrixMode='picks',scoreReturnPage='picks',selectedFixture=null,calendarMode='month',calendarDate=null,calendarZone=null;let scoreView='rank',scoreGroup='final',scoreWeek=null,scoreGame=1,scorePlayer=null;let statsWindow='all',statsSort='hda',statsDetail=null,statsReturn=null,statsSection='performance',profileA=null,profileB=null,heatPage=null,heatCell=null,heatPlayer=null,heatStreak=null,versusA=null,versusB=null,versusFilter=null,versusMatrixMetric='sameHda',honourSelected=null,statsCategory='match',matchStatsTab='hda',matchStatsDirection=null;const selectedTrendPlayers=new Set(); const endpointCacheKey='singwai-mini-dev-endpoint';try{$('endpoint').value=localStorage.getItem(endpointCacheKey)||sessionStorage.getItem('singwai-mini-v07-endpoint')||''}catch{}
+let powerMode=false;let busy=false,saving=false,needsReload=false,snapshot=null,session=0,selectedWeek=null,filter='all',pending=null;let fixtureMode='week',fixtureLayout='list',matrixMode='picks',scoreReturnPage='picks',selectedFixture=null,calendarMode='month',calendarDate=null,calendarZone=null;let scoreView='rank',scoreGroup='final',scoreWeek=null,scoreGame=1,scorePlayer=null;let statsWindow='all',statsSort='hda',statsDetail=null,statsReturn=null,statsSection='performance',profileA=null,profileB=null,heatPage=null,heatCell=null,heatPlayer=null,heatStreak=null,versusA=null,versusB=null,versusFilter=null,versusMatrixMetric='sameHda',honourSelected=null,statsCategory='match',matchStatsTab='hda',matchStatsDirection=null,scoreDistMode='result',scoreDistPlayer='all',scoreDistSelection=null,scoreDistExpanded=false;const selectedTrendPlayers=new Set(); const endpointCacheKey='singwai-mini-dev-endpoint';try{$('endpoint').value=localStorage.getItem(endpointCacheKey)||sessionStorage.getItem('singwai-mini-v07-endpoint')||''}catch{}
 const themeKey='singwai-theme-v1';function applyTheme(value){const mode=value==='light'?'light':'dark';document.documentElement.dataset.theme=mode;try{localStorage.setItem(themeKey,mode)}catch{}const light=mode==='light';$('themeToggle').textContent=light?'☾':'☀';$('themeToggle').setAttribute('aria-label',light?'切換深色模式':'切換淺色模式');$('themeToggle').title=light?'深色模式':'淺色模式';$('themeSetting').textContent=light?'Light · 淺色':'Dark · 深色';$('themeSetting').setAttribute('aria-label','目前'+(light?'淺色':'深色')+'模式，點擊切換')}
 function toggleTheme(){applyTheme(document.documentElement.dataset.theme==='light'?'dark':'light')}
 $('themeToggle').addEventListener('click',toggleTheme);$('themeSetting').addEventListener('click',toggleTheme);applyTheme(document.documentElement.dataset.theme);
@@ -437,7 +460,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&accountMenu.open){a
 function message(t,cls=''){ $('msg').textContent=t;$('msg').className=cls }
 function controls(){load.disabled=busy||!auth.currentUser;logout.disabled=busy;games.querySelectorAll('input,button').forEach(el=>el.disabled=busy||el.dataset.locked==='true')}
 function node(tag,text,cls){const el=document.createElement(tag);if(text!==undefined)el.textContent=String(text);if(cls)el.className=cls;return el}
-function clear(){powerMode=false;$('powerModeSetting').hidden=true;$('powerModeToggle').checked=false;$('powerModeToggle').disabled=true;$('powerModeBadge').hidden=true;$('rotationContent').replaceChildren(node('p','登入後顯示揀波輪值。','muted'));$('roleInfo').textContent='未驗證';for(const el of games.querySelectorAll('dialog[open]'))el.close();snapshot=null;selectedFixture=null;calendarDate=null;calendarZone=null;fixtureMode='week';fixtureLayout='list';matrixMode='picks';scoreView='rank';scoreReturnPage='picks';scoreWeek=null;scorePlayer=null;statsWindow='all';statsSort='hda';statsDetail=null;statsReturn=null;statsSection='performance';profileA=null;profileB=null;heatPage=null;heatCell=null;heatPlayer=null;heatStreak=null;versusA=null;versusB=null;versusFilter=null;versusMatrixMetric='sameHda';honourSelected=null;statsCategory='match';matchStatsTab='hda';matchStatsDirection=null;$('statsControls').replaceChildren();$('statsPanel').replaceChildren(node('p','登入後載入數據王。','muted'));selectedTrendPlayers.clear();$('scoreControls').replaceChildren();$('scorePanel').replaceChildren(node('p','登入後載入積分。','muted'));needsReload=false;selectedWeek=null;pending=null;$('navigation').hidden=true;$('homeTitle').textContent='本週概覽';$('homeContent').replaceChildren(node('p','登入並載入全季後顯示本週賽事。','muted'));games.replaceChildren();$('player').textContent='未驗證';$('timingBox').hidden=true;$('oddsTime').textContent=''}
+function clear(){powerMode=false;$('powerModeSetting').hidden=true;$('powerModeToggle').checked=false;$('powerModeToggle').disabled=true;$('powerModeBadge').hidden=true;$('rotationContent').replaceChildren(node('p','登入後顯示揀波輪值。','muted'));$('roleInfo').textContent='未驗證';for(const el of games.querySelectorAll('dialog[open]'))el.close();snapshot=null;selectedFixture=null;calendarDate=null;calendarZone=null;fixtureMode='week';fixtureLayout='list';matrixMode='picks';scoreView='rank';scoreReturnPage='picks';scoreWeek=null;scorePlayer=null;statsWindow='all';statsSort='hda';statsDetail=null;statsReturn=null;statsSection='performance';profileA=null;profileB=null;heatPage=null;heatCell=null;heatPlayer=null;heatStreak=null;versusA=null;versusB=null;versusFilter=null;versusMatrixMetric='sameHda';honourSelected=null;statsCategory='match';matchStatsTab='hda';matchStatsDirection=null;scoreDistMode='result';scoreDistPlayer='all';scoreDistSelection=null;scoreDistExpanded=false;$('statsControls').replaceChildren();$('statsPanel').replaceChildren(node('p','登入後載入數據王。','muted'));selectedTrendPlayers.clear();$('scoreControls').replaceChildren();$('scorePanel').replaceChildren(node('p','登入後載入積分。','muted'));needsReload=false;selectedWeek=null;pending=null;$('navigation').hidden=true;$('homeTitle').textContent='本週概覽';$('homeContent').replaceChildren(node('p','登入並載入全季後顯示本週賽事。','muted'));games.replaceChildren();$('player').textContent='未驗證';$('timingBox').hidden=true;$('oddsTime').textContent=''}
 function picture(url){try{const u=new URL(url);if(u.protocol!=='https:'||u.hostname!=='resources.premierleague.com')return null;const img=document.createElement('img');img.src=u.href;img.alt='';img.referrerPolicy='no-referrer';return img}catch{return null}}
 try{
 const {initializeApp}=await import('https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js');
@@ -901,6 +924,89 @@ function renderMatchOutcomes(panel,d,s){
  const stats=outcomePlayerStats(chosen.rows,playerOrder),summary=node('details',undefined,'outcome-player-summary');summary.append(node('summary','名家命中比較（'+chosen.label+'賽果）'),scoreTable(['名家','命中／已估','命中率'],stats.map(x=>({own:x.player===d.player,cells:[x.player,x.hits+'/'+x.valid,statsPercent(x.rate)]}))),node('p','只計該類實際賽果，未估不計命中率分母。按命中場數排列。','score-note'));panel.append(summary);
  for(const m of chosen.rows){const b=node('button',undefined,'stats-match-row');b.type='button';const top=node('div',undefined,'stats-match-head'),hits=outcomePlayerStats([m],playerOrder).filter(x=>x.hits).length;top.append(node('small','W'+m.week+' · G'+m.game),node('small',hits+'/8 位名家命中 ›'));b.append(top,matchLine(m,'score-match-line'));b.addEventListener('click',()=>statsOpenMatch(m));panel.append(b)}
 }
+// Exact-score distribution: one observation per result or per valid named pick.
+function scoreDistribution(matches,weeks,players,mode='result',player='all'){
+ const rows=matches.filter(m=>m.key&&weeks.includes(m.week)&&pickDirection(m.result)!=='empty').sort((a,b)=>b.week-a.week||b.game-a.game);
+ const entries=[];
+ const add=(m,score,p=null)=>{
+ if(pickDirection(score)==='empty')return;
+ const [home,away]=score.split(':').map(Number);if(!Number.isSafeInteger(home)||!Number.isSafeInteger(away))return;
+ entries.push({m,player:p,score:home+':'+away,home,away,hits:p!==null&&score===m.result});
+ };
+ for(const m of rows){
+ if(mode==='result')add(m,m.result);
+ else for(const p of players){if(player!=='all'&&p!==player)continue;const pick=m.picks?.find(x=>x.player===p);add(m,pick?.score,p)}
+ }
+ const freq=new Map(),buckets=new Map();
+ for(const e of entries){const key=e.score,bucket=Math.min(e.home,6)+':'+Math.min(e.away,6);
+ if(!freq.has(key))freq.set(key,[]);freq.get(key).push(e);
+ if(!buckets.has(bucket))buckets.set(bucket,[]);buckets.get(bucket).push(e);
+ }
+ const ranking=[...freq].map(([score,items])=>({score,items,count:items.length})).sort((a,b)=>b.count-a.count||a.items[0].home-b.items[0].home||a.items[0].away-b.items[0].away);
+ const maxAxis=Math.max(5,Math.min(6,Math.max(0,...entries.map(e=>Math.max(e.home,e.away)))));
+ return {entries,rows,ranking,freq,buckets,maxAxis,total:entries.length};
+}
+function scoreDistEvidence(v,selection){
+ if(!selection)return [];
+ return (selection.kind==='score'?v.freq:v.buckets).get(selection.key)||[];
+}
+function scoreDistGrouped(entries){
+ const byMatch=new Map();
+ for(const e of entries){const id=e.m.week+':'+e.m.game;if(!byMatch.has(id))byMatch.set(id,{m:e.m,entries:[]});byMatch.get(id).entries.push(e)}
+ return [...byMatch.values()].sort((a,b)=>b.m.week-a.m.week||b.m.game-a.m.game);
+}
+function scoreDistDirection(home,away){return home===6&&away===6?'mixed':home>away?'home':home===away?'draw':'away'}
+function renderScoreDistribution(panel,d,s){
+ const v=scoreDistribution(d.matches,s.weeks,playerOrder,scoreDistMode,scoreDistPlayer),pred=scoreDistMode==='pick',unit=pred?' 個心水':' 場';
+ panel.append(node('h2','波膽分佈','score-title'));
+ const modes=node('div',undefined,'stats-filter-tabs');
+ for(const [id,label] of [['result','實際賽果'],['pick','名家心水']]){
+ const b=node('button',label);b.type='button';b.setAttribute('aria-pressed',String(scoreDistMode===id));b.addEventListener('click',()=>{scoreDistMode=id;scoreDistSelection=null;scoreDistExpanded=false;renderScores()});modes.append(b)}
+ panel.append(modes);
+ if(pred){const select=node('select',undefined,'score-dist-player');select.setAttribute('aria-label','名家心水篩選');
+ for(const [id,label] of [['all','全部名家'],...playerOrder.map(p=>[p,p])]){const o=node('option',label);o.value=id;select.append(o)}
+ select.value=scoreDistPlayer;select.addEventListener('change',()=>{scoreDistPlayer=select.value;scoreDistSelection=null;scoreDistExpanded=false;renderScores()});panel.append(select)}
+ panel.append(node('p',v.total+unit+' · '+v.rows.length+' 場已入有效賽果','score-note'));
+ if(!v.total){panel.append(node('p','此範圍未有有效'+(pred?'心水':'賽果')+'。','muted'));return}
+ const choose=(kind,key)=>{scoreDistSelection=scoreDistSelection?.kind===kind&&scoreDistSelection.key===key?null:{kind,key};renderScores()};
+ const matrix=node('table',undefined,'score-dist-matrix'),thead=node('thead'),hr=node('tr'),tbody=node('tbody'),axis=Array.from({length:v.maxAxis+1},(_,i)=>i),axisLabel=n=>n===6?'6+':String(n),maxCount=Math.max(1,...[...v.buckets.values()].map(x=>x.length));
+ hr.append(node('th','主╲客'));for(const a of axis){const th=node('th',axisLabel(a));th.scope='col';hr.append(th)}thead.append(hr);matrix.append(thead);
+ for(const home of axis){
+ const tr=node('tr'),th=node('th',axisLabel(home));th.scope='row';tr.append(th);
+ for(const away of axis){
+ const key=home+':'+away,entries=v.buckets.get(key)||[],count=entries.length,dir=scoreDistDirection(home,away),label=axisLabel(home)+':'+axisLabel(away),td=node('td'),b=node('button',count?String(count):'·','score-dist-cell '+dir);
+ b.type='button';b.disabled=!count;b.setAttribute('aria-label',label+'，'+count+unit);
+ const exactMatch=scoreDistSelection?.kind==='score'&&entries.some(e=>e.score===scoreDistSelection.key);
+ b.setAttribute('aria-pressed',String(scoreDistSelection?.kind==='bucket'&&scoreDistSelection.key===key||!!exactMatch));
+ if(count){b.style.setProperty('--strength',String(.18+.82*count/maxCount));if(count/maxCount>=.65)b.classList.add('strong-fill')}
+ b.addEventListener('click',()=>choose('bucket',key));td.append(b);tr.append(td)
+ }tbody.append(tr)}
+ matrix.append(tbody);const wrap=node('div',undefined,'score-dist-wrap');wrap.append(node('small','客隊入球 →','score-dist-axis'),matrix);panel.append(wrap,node('p','縱軸：主隊入球 · 格內：'+(pred?'心水數目':'賽事數目')+'。6+ 包含所有六球或以上，雙方均 6+ 嘅格用中性色。','score-note'));
+ const legend=node('div',undefined,'score-dist-legend');for(const [id,label] of matchDirectionLabels){const el=node('span');el.append(node('i',undefined,'outcome-dot '+id),node('small',label));legend.append(el)}panel.append(legend);
+ panel.append(node('h2','熱門比分','score-title'));
+ const top=v.ranking[0]?.count||1,shown=scoreDistExpanded?v.ranking:v.ranking.slice(0,6),bars=node('div',undefined,'score-dist-bars');
+ for(const item of shown){
+ const b=node('button',undefined,'score-dist-bar');b.type='button';b.setAttribute('aria-pressed',String(scoreDistSelection?.kind==='score'&&scoreDistSelection.key===item.score));b.setAttribute('aria-label',item.score+'，'+item.count+unit+'，'+statsPercent(item.count/v.total));
+ const track=node('span',undefined,'score-dist-track'),fill=node('i',undefined,pickDirection(item.score));fill.style.width=100*item.count/top+'%';track.append(fill);
+ b.append(node('strong',item.score),track,node('span',item.count+unit),node('small',statsPercent(item.count/v.total)+' ›'));b.addEventListener('click',()=>choose('score',item.score));bars.append(b)
+ }panel.append(bars);
+ if(v.ranking.length>6){const toggle=node('button',scoreDistExpanded?'收起比分':'顯示全部 '+v.ranking.length+' 種比分','secondary score-dist-more');toggle.type='button';toggle.addEventListener('click',()=>{scoreDistExpanded=!scoreDistExpanded;renderScores()});panel.append(toggle)}
+ const entries=scoreDistEvidence(v,scoreDistSelection);
+ if(entries.length){
+ const groups=scoreDistGrouped(entries),label=scoreDistSelection.kind==='bucket'?scoreDistSelection.key.split(':').map(n=>axisLabel(Number(n))).join(':'):scoreDistSelection.key;
+ const heading=node('div',undefined,'stats-detail-header'),close=node('button','收起','secondary stats-back');close.type='button';close.addEventListener('click',()=>{scoreDistSelection=null;renderScores()});
+ heading.append(node('strong',label+' · '+entries.length+unit+' · '+statsPercent(entries.length/v.total)),close);panel.append(heading);
+ if(pred)panel.append(node('p',groups.length+' 場賽事 · '+entries.filter(e=>e.hits).length+' 個心水命中波膽','score-note'));
+ for(const {m,entries:items} of groups){
+ const b=node('button',undefined,'stats-match-row');b.type='button';
+ const top=node('div',undefined,'stats-match-head');top.append(node('small','W'+m.week+' · G'+m.game),node('small',pred?items.length+' 個心水 ›':'查看賽事 ›'));b.append(top,matchLine(m,'score-match-line'));
+ const names=node('div',undefined,'score-dist-evidence');
+ if(pred){for(const e of items){const p=node('span');p.append(node('small',e.player+' '),pickLabel(m,e.player,d.player));names.append(p)}}
+ else{const hits=playerOrder.filter(p=>m.picks?.find(x=>x.player===p)?.score===m.result);names.append(node('small','中波膽：'+(hits.length?hits.join('、'):'無')))}
+ b.append(names);b.addEventListener('click',()=>statsOpenMatch(m));panel.append(b)
+ }}
+ panel.append(node('p',pred?'只計已完成賽事嘅有效心水；每位名家每場心水算一次，百分比以有效心水總數為分母。':'只計遊戲內已入有效賽果嘅精選賽事；每場賽果算一次，百分比以賽事總數為分母。','score-note'));
+}
 function renderStatsPage(){
  const panel=$('statsPanel'),controls=$('statsControls');for(const x of panel.querySelectorAll('dialog[open]'))x.close();panel.replaceChildren();controls.replaceChildren();
  if(!snapshot){panel.append(node('p','登入後載入數據王。','muted'));return}
@@ -910,10 +1016,10 @@ function renderStatsPage(){
  panel.append(categories);
  if(statsCategory==='player'){renderPredictionStats(panel,snapshot);return}
  const tabs=node('div',undefined,'stats-sections');for(const [id,label] of [['hda','主客和'],['exact','波膽'],['odds','賠率']]){
- const b=node('button',label);b.type='button';b.setAttribute('aria-pressed',String(matchStatsTab===id));b.disabled=id!=='hda';if(b.disabled)b.title='後續版本加入';else b.addEventListener('click',()=>{matchStatsTab=id;renderScores()});tabs.append(b)}panel.append(tabs);
- scoreSelect('統計範圍',[['all','全季'],['recent','最近 5 個有賽果賽週']],statsWindow,v=>{statsWindow=v;matchStatsDirection=null;statsDetail=null;heatPage=null;heatCell=null;heatStreak=null;versusFilter=null;honourSelected=null;renderScores()});
+ const b=node('button',label);b.type='button';b.setAttribute('aria-pressed',String(matchStatsTab===id));b.disabled=!['hda','exact'].includes(id);if(b.disabled)b.title='後續版本加入';else b.addEventListener('click',()=>{matchStatsTab=id;renderScores()});tabs.append(b)}panel.append(tabs);
+ scoreSelect('統計範圍',[['all','全季'],['recent','最近 5 個有賽果賽週']],statsWindow,v=>{statsWindow=v;matchStatsDirection=null;scoreDistSelection=null;scoreDistExpanded=false;statsDetail=null;heatPage=null;heatCell=null;heatStreak=null;versusFilter=null;honourSelected=null;renderScores()});
  const s=predictionStats(snapshot.matches,playerOrder,statsWindow);if(!s.matchCount){panel.append(node('p','暫時未有可供分析嘅賽果。','muted'));return}
- renderMatchOutcomes(panel,snapshot,s);
+ if(matchStatsTab==='exact')renderScoreDistribution(panel,snapshot,s);else renderMatchOutcomes(panel,snapshot,s);
 }
 function renderPredictionStats(panel,d){
  const s=predictionStats(d.matches,playerOrder,statsWindow),me=s.rows.find(x=>x.player===d.player);
@@ -922,7 +1028,7 @@ function renderPredictionStats(panel,d){
  const b=node('button',label);b.type='button';b.setAttribute('aria-pressed',String(statsSection===id));b.disabled=!['performance','profile','heatmap','versus','honours'].includes(id);if(b.disabled)b.title='後續版本加入';else b.addEventListener('click',()=>{statsSection=id;statsDetail=null;renderScores()});sections.append(b)}
  panel.append(sections);
  if(statsDetail){renderStatsDetail(panel,d,s);return}
- scoreSelect('統計範圍',[['all','全季'],['recent','最近 5 個有賽果賽週']],statsWindow,v=>{statsWindow=v;matchStatsDirection=null;heatPage=null;heatCell=null;heatStreak=null;versusFilter=null;honourSelected=null;renderScores()});
+ scoreSelect('統計範圍',[['all','全季'],['recent','最近 5 個有賽果賽週']],statsWindow,v=>{statsWindow=v;matchStatsDirection=null;scoreDistSelection=null;scoreDistExpanded=false;heatPage=null;heatCell=null;heatStreak=null;versusFilter=null;honourSelected=null;renderScores()});
  panel.append(node('p',s.matchCount+' 場已入有效賽果'+(s.weeks.length?' · W'+Math.min(...s.weeks)+'–W'+Math.max(...s.weeks):''),'score-note'));
  if(!s.matchCount){panel.append(node('p','暫時未有可供分析嘅賽果。','muted'));return}
  if(statsSection==='profile'){renderStatsProfile(panel,d,s);return}
