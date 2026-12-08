@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>估波王 · V1.7.7 DEV</title><script>(()=>{let mode='system';try{const saved=localStorage.getItem('singwai-theme-v1');if(saved==='light'||saved==='dark')mode=saved}catch{}const root=document.documentElement;root.dataset.themeMode=mode;root.dataset.theme=mode==='system'?(typeof matchMedia==='function'&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):mode})()</script><style>
+<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>估波王 · V1.7.8 DEV</title><script>(()=>{let mode='system';try{const saved=localStorage.getItem('singwai-theme-v1');if(saved==='light'||saved==='dark')mode=saved}catch{}const root=document.documentElement;root.dataset.themeMode=mode;root.dataset.theme=mode==='system'?(typeof matchMedia==='function'&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):mode})()</script><style>
 :root{color-scheme:dark;font:16px system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink)}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}main{max-width:920px;margin:auto;padding:24px 16px 60px}header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header img{width:48px;height:48px;object-fit:contain}small,.muted{color:var(--muted);line-height:1.6}h1{margin:8px 0;font-size:30px}h2{font-size:18px;margin:0 0 12px}p{line-height:1.6}section,article{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}button,input{font:inherit}button{cursor:pointer;border:0;border-radius:9px;background:var(--accent);color:var(--accent-ink);font-weight:700;padding:12px 16px;min-height:46px}button:disabled{opacity:.45;cursor:default}button.secondary{background:var(--control);color:var(--control-ink)}input[type=url]{width:100%;min-height:46px;padding:12px;color:var(--control-ink);background:var(--bg);border:1px solid var(--border);border-radius:9px}input[type=number]{width:80px;padding:10px;background:var(--bg);color:var(--control-ink);border:1px solid var(--border);border-radius:9px;font-size:22px}input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.space{justify-content:space-between}.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:8px;margin:16px 0}.team{display:grid;justify-items:center;gap:8px;font-weight:bold}.team img{width:54px;height:54px;object-fit:contain}.score{font-size:25px;font-weight:bold;font-variant-numeric:tabular-nums}.odds,.picks{display:grid;gap:6px;grid-template-columns:repeat(3,1fr)}.picks{grid-template-columns:repeat(4,1fr);margin:12px 0}.tile{background:var(--bg);padding:10px 6px;border-radius:8px;text-align:center;font-size:13px;overflow-wrap:anywhere}.tile b{display:block;font-size:18px;margin-top:4px}.mine{outline:1px solid var(--accent)}.tag{font-size:12px;color:var(--accent);letter-spacing:1px}.ok{color:var(--accent)}.bad{color:var(--error)}.pending{color:var(--warning)}label{display:inline-flex;align-items:center;gap:8px}.actions{margin-top:12px}details{margin:10px 0}summary{cursor:pointer}#msg{white-space:pre-wrap}footer{margin-top:24px} @media(max-width:400px){.picks{grid-template-columns:repeat(2,1fr)}main{padding:14px 10px}}
 
 body{background:var(--bg)}main{max-width:1000px;padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}header{justify-content:space-between;flex-wrap:nowrap;gap:10px;min-height:62px}.brand{min-width:0}.brand h1{white-space:nowrap}header img{width:48px;height:48px}.brand{display:flex;align-items:center;gap:12px}header h1{font-size:26px;margin:3px 0}.nav{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--line);z-index:10;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:4px}.nav button{max-width:170px;flex:1;min-width:0;background:transparent;color:var(--muted);font-size:13px;padding:8px 3px;display:grid;gap:3px;justify-items:center}.nav button[aria-current="page"]{background:var(--selected);color:var(--highlight)}.nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.summary-grid .tile b{font-size:26px}.compact-match{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center}.compact-match .team img{width:34px;height:34px}.compact-row{padding:14px 0;border-bottom:1px solid var(--line)}.compact-row:last-child{border-bottom:0}#tzSelect{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--border);padding:12px;border-radius:9px;min-height:46px}#status{margin:6px 0}#msg:empty{display:none}#msg{margin:8px 0}.compact-card .teams{margin:8px 0}.compact-card .team img{width:42px;height:42px}.compact-card .picks{margin:8px 0}.compact-card p{margin:8px 0}.compact-card .tile{padding:7px 4px}.compact-card .tile b{font-size:16px}.compact-card h2{font-size:16px}.compact-card input[type=number]{width:68px;padding:8px}.compact-card .actions{margin-top:8px}.compact-card{padding:14px}.heading-row{display:flex;align-items:center;justify-content:space-between;gap:8px}.future{padding:20px}.future p{margin-bottom:0}.account{padding:12px 16px}.account .row{gap:8px}.account button{min-height:40px;padding:9px 12px}.account details{margin-bottom:0}@media(min-width:760px){#games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}#games article{margin:0}.nav button{font-size:14px}}@media(max-width:400px){.compact-card .picks{grid-template-columns:repeat(4,1fr)}.compact-card .tile{font-size:11px}.compact-card .tile b{font-size:15px}}
@@ -806,14 +806,14 @@ button.ux-back, .fixture-detail button.ux-back{display:inline-flex;justify-self:
 .coach-star-exact{background:var(--chart1)}.coach-star-hda{background:var(--draw)}
 .coach-history-filters button:disabled{opacity:.4;cursor:not-allowed}
 
-/* V1.7.7: coach-first home and explicit week-specific deep links */
+/* V1.7.8: coach-first home and explicit week-specific deep links */
 .coach-home-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:center}
 .coach-home-actions .coach-home-link,.coach-week-link{display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left}
 .coach-read-link{min-height:30px;padding:5px 9px;font-size:12px}
 .coach-week-link{width:100%;min-height:32px;padding:5px 8px;font-size:12px}
 .coach-home-link .ui-icon,.coach-week-link .ui-icon{width:14px;height:14px;flex:none}
 
-/* V1.7.7: editorial homepage, no duplicate section title */
+/* V1.7.8: editorial homepage, no duplicate section title */
 #coachHome{background:transparent;border:0;box-shadow:none;padding:0;display:grid;gap:10px}
 #coachHome>.coach-notice{padding:0 4px;margin:0;font-size:11px}
 #coachHome>.coach-home-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;gap:7px}
@@ -825,7 +825,7 @@ button.ux-back, .fixture-detail button.ux-back{display:inline-flex;justify-self:
 #coachHome .coach-home-link .ui-icon{color:var(--muted)}
 @media(max-width:350px){.coach-head-title strong{font-size:14px}.coach-head-title{gap:5px}.coach-head-week{padding:2px 5px}}
 
-/* V1.7.7: compact, collapsed forecast in fixture detail */
+/* V1.7.8: compact, collapsed forecast in fixture detail */
 .coach-fixture-fold{margin:6px 0 0;padding:0;border:1px solid var(--line);border-radius:9px;background:var(--surface);min-width:0}
 .coach-fixture-summary{display:flex;align-items:center;justify-content:space-between;gap:6px;cursor:pointer;padding:8px 10px;min-height:36px;list-style:none;font-size:12px}
 .coach-fixture-summary::-webkit-details-marker{display:none}
@@ -842,7 +842,7 @@ button.ux-back, .fixture-detail button.ux-back{display:inline-flex;justify-self:
 .coach-fixture-comparison{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px;background:var(--raised);border-radius:6px}
 .coach-fixture-demo>.coach-fixture-fold{margin:0}
 
-/* V1.7.7 clickable performance distributions */
+/* V1.7.8 clickable performance distributions */
 .coach-outcome-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 .coach-outcome-button{display:grid;gap:3px;justify-items:center;font-size:11px;min-height:42px;padding:5px 2px}
 .coach-record-value{font-size:17px;font-variant-numeric:tabular-nums}
@@ -866,7 +866,7 @@ button.ux-back, .fixture-detail button.ux-back{display:inline-flex;justify-self:
 #coachRecordMatches .row button{min-height:28px;padding:4px 7px;font-size:11px}
 @media(max-width:350px){.coach-record-chart-row{grid-template-columns:57px minmax(0,1fr) 41px;gap:4px}.coach-record-match-button{grid-template-columns:minmax(0,1fr) auto auto;font-size:10px}.coach-record-match-button>.ui-icon{display:none}}
 
-/* V1.7.7 weekly archive and compact in-article navigation */
+/* V1.7.8 weekly archive and compact in-article navigation */
 .coach-archive-week{display:grid;gap:8px}
 .coach-archive-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .coach-archive-head strong{font-size:15px}
@@ -878,7 +878,7 @@ button.ux-back, .fixture-detail button.ux-back{display:inline-flex;justify-self:
 .coach-archive-tabs button{min-height:32px;font-size:12px}
 .coach-archive-nav{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 
-/* V1.7.7 prize estimates */
+/* V1.7.8 prize estimates */
 .prize-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:6px 0 9px}
 .prize-overview>div{display:grid;gap:4px;padding:9px 5px;border:1px solid var(--line);background:var(--raised);border-radius:9px;text-align:center}
 .prize-overview small,.prize-stage-head small,.prize-stage-status{font-size:11px;color:var(--muted)}
@@ -895,7 +895,7 @@ button.ux-back, .fixture-detail button.ux-back{display:inline-flex;justify-self:
 .prize-table th:nth-child(2),.prize-table td:nth-child(2){text-align:left}
 .prize-table tr.prize-own{background:var(--raised)}
 
-/* V1.7.7 distinguish completed, provisional and incomplete prize figures */
+/* V1.7.8 distinguish completed, provisional and incomplete prize figures */
 .prize-income{display:grid;gap:6px;margin:10px 0 12px;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 .prize-income-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px}
 .prize-income-head strong{font-size:14px}
@@ -919,7 +919,7 @@ button.ux-back, .fixture-detail button.ux-back{display:inline-flex;justify-self:
 .prize-progress span{height:100%;display:block;background:var(--warning);border-radius:3px}
 @media(max-width:380px){.prize-table{font-size:11px}.prize-table td,.prize-table th{padding:6px 2px}.prize-income-cell strong{font-size:17px}}
 
-/* V1.7.7 prize as score tab; sign colours stay distinct from provisional status */
+/* V1.7.8 prize as score tab; sign colours stay distinct from provisional status */
 #prizeSection{min-width:0}
 #prizeSection .prize-net.prize-profit{color:var(--home);font-weight:700}
 #prizeSection .prize-net.prize-loss{color:var(--away);font-weight:700}
@@ -927,7 +927,7 @@ button.ux-back, .fixture-detail button.ux-back{display:inline-flex;justify-self:
 #prizeSection .prize-net.prize-provisional{font-style:italic}
 #prizeSection .prize-income-cell strong.prize-net{font-variant-numeric:tabular-nums}
 
-/* V1.7.7 completed competition medals */
+/* V1.7.8 completed competition medals */
 :root{--medal-gold:#e8c36c;--medal-silver:#c6d5e6;--medal-bronze:#dba17d;--medal-gold-bg:#473b21;--medal-silver-bg:#354352;--medal-bronze-bg:#49352e}
 :root[data-theme=light]{--medal-gold:#80580a;--medal-silver:#526779;--medal-bronze:#90512b;--medal-gold-bg:#fff0c7;--medal-silver-bg:#e8eef5;--medal-bronze-bg:#f7e4d7}
 .prize-medal{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:31px;padding:3px 5px;border:1px solid currentColor;border-radius:6px;font-weight:700;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -937,7 +937,7 @@ button.ux-back, .fixture-detail button.ux-back{display:inline-flex;justify-self:
 .prize-medal-icon{width:13px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .prize-medal-note{font-size:11px;color:var(--muted);margin:4px 0 8px}
 
-/* V1.7.7 podium for completed stages */
+/* V1.7.8 podium for completed stages */
 .prize-podium-wrap{margin:6px 0 12px;padding:9px 6px 7px;border:1px solid var(--line);border-radius:12px;background:var(--subtle)}
 .prize-podium-heading{display:flex;align-items:center;gap:6px;margin:0 2px 12px}
 .prize-podium-heading>.ui-icon{width:18px;height:18px;color:var(--medal-gold)}
@@ -963,7 +963,7 @@ button.ux-back, .fixture-detail button.ux-back{display:inline-flex;justify-self:
 @media(min-width:650px){.prize-podium-wrap{padding:14px}.prize-podium{gap:10px}.prize-podium-person{font-size:17px}.prize-podium-score{font-size:14px}.prize-podium-stand.stand-1{--stand-height:100px}.prize-podium-stand.stand-2{--stand-height:76px}.prize-podium-stand.stand-3{--stand-height:52px}}
 @media(max-width:350px){.prize-podium-score{font-size:11px}.prize-podium-person{font-size:12px}}
 
-/* V1.7.7 live stage race and compact stage icons */
+/* V1.7.8 live stage race and compact stage icons */
 .score-group-buttons button[data-stage-status=progress]:not([aria-pressed=true]) .ui-icon{color:var(--warning)}
 .score-group-buttons button[data-stage-status=missing]:not([aria-pressed=true]) .ui-icon{color:var(--warning)}
 .prize-race{background:var(--subtle);border:1px solid var(--line);border-radius:12px;padding:10px 8px;margin:6px 0 12px;display:grid;gap:8px}
@@ -989,14 +989,14 @@ button.ux-back, .fixture-detail button.ux-back{display:inline-flex;justify-self:
 .prize-race-marker .ui-icon{width:15px;height:15px}
 .prize-race-note{font-size:10px}
 
-/* V1.7.7 original vector galloping horse; centered on the exact score marker */
+/* V1.7.8 original vector galloping horse; centered on the exact score marker */
 .prize-race-head>.prize-horse-icon{width:27px;height:20px;flex:none;color:var(--warning)}
 .prize-race-axis{margin:0 18px}
 .prize-race-track{height:28px;padding:0 17px}
 .prize-race-marker{width:34px;height:28px;background:var(--surface);border:1px solid var(--race-color);border-radius:7px}
 .prize-race-marker .prize-horse-icon{width:29px;height:22px;display:block}
 
-/* V1.7.7 illustrated horse and actual stage completion */
+/* V1.7.8 illustrated horse and actual stage completion */
 .prize-race-head>.prize-horse-icon{width:32px;height:25px;color:var(--warning)}
 .prize-race-track{height:37px;padding:0 24px}
 .prize-race-axis{margin:0 25px}
@@ -1012,7 +1012,7 @@ button.ux-back, .fixture-detail button.ux-back{display:inline-flex;justify-self:
 .prize-finish-flag{position:absolute;right:0;top:0;width:24px;height:24px;color:var(--muted)}
 .prize-race-axis-label{font-size:11px;margin-top:2px}
 
-/* V1.7.7 compact race: name and figures beside the track, not above it */
+/* V1.7.8 compact race: name and figures beside the track, not above it */
 .prize-race{--race-info-width:clamp(91px,30%,130px);padding:6px 7px;gap:3px;margin:4px 0 5px}
 .prize-race-head{gap:4px;min-height:23px}
 .prize-race-head>.prize-horse-icon{width:28px;height:21px}
@@ -1044,7 +1044,7 @@ button.ux-back, .fixture-detail button.ux-back{display:inline-flex;justify-self:
 #scorePanel[data-score-mode=rank] .prize-race-rest .score-link{min-height:22px}
 @media(min-width:650px){.prize-race{--race-info-width:150px}.prize-race-info{grid-template-columns:1fr auto}.prize-race-info .prize-race-name{grid-column:1}.prize-race-info strong{grid-column:2}.prize-race-info small{grid-column:1/-1}.prize-race-lane{min-height:38px}}
 
-/* V1.7.7 replay race on each render; final positions remain true data */
+/* V1.7.8 replay race on each render; final positions remain true data */
 @keyframes prize-race-run{from{left:0%}}
 @keyframes prize-race-grow{from{width:0%}}
 .prize-race-marker{animation:prize-race-run .95s cubic-bezier(.18,.72,.23,1) both}
@@ -1062,7 +1062,7 @@ button.ux-back, .fixture-detail button.ux-back{display:inline-flex;justify-self:
 .prize-stage-help{display:flex;justify-content:flex-end}
 @media(max-width:380px){.prize-settlement-table{font-size:10.5px}.prize-settlement-table th,.prize-settlement-table td{padding:5px 2px}}
 
-/* V1.7.7 continuous gallop: local SVG joints, independent of actual score position. */
+/* V1.7.8 continuous gallop: local SVG joints, independent of actual score position. */
 .prize-horse-animated .prize-horse-body{animation:horse-gallop-bob .48s ease-in-out infinite;transform-box:view-box;transform-origin:32px 22px}
 .prize-horse-animated .prize-horse-part{transform-box:view-box;animation-duration:.48s;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
 .prize-horse-animated .horse-tail{transform-origin:16px 24px;animation-name:horse-tail-swing}
@@ -1082,7 +1082,7 @@ button.ux-back, .fixture-detail button.ux-back{display:inline-flex;justify-self:
 .prize-race:is(.race-motion-paused,.race-motion-offscreen) .prize-horse-animated :is(.prize-horse-body,.prize-horse-part),.prize-race:is(.race-motion-paused,.race-motion-offscreen) .prize-race-fill::after{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.prize-horse-animated :is(.prize-horse-body,.prize-horse-part),.prize-race-fill::after{animation:none}.prize-race-motion{display:none}}
 
-/* V1.7.7 short, meaningful data reveals; no fabricated achievements */
+/* V1.7.8 short, meaningful data reveals; no fabricated achievements */
 .prize-podium-step{transform-origin:bottom center;animation:podium-rise .55s cubic-bezier(.2,.7,.3,1) both}
 .prize-podium-people{animation:podium-person-in .35s ease-out .28s both}
 .prize-podium-stand.stand-1 .prize-podium-step{animation-delay:.12s}
@@ -1105,7 +1105,7 @@ button.ux-back, .fixture-detail button.ux-back{display:inline-flex;justify-self:
 @keyframes honour-icon-in{from{transform:scale(.8);opacity:.4}to{transform:scale(1);opacity:1}}
 @media(prefers-reduced-motion:reduce){.prize-podium-step,.prize-podium-people,.podium-confetti i,.trend-reveal,.profile-radar-reveal,.fixture-detail .pick-celebrate,.fixture-detail .pick-celebrate-ace,.honour-reveal .honour-icon{animation:none}.podium-confetti{display:none}}
 
-/* V1.7.7 short chart reveals: final dimensions and data stay unchanged */
+/* V1.7.8 short chart reveals: final dimensions and data stay unchanged */
 @keyframes chart-bar-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes chart-stack-reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 :is(.rankbar,.stats-track)>span,.score-dist-track>i,.score-dist-hit-track>i,.prize-progress>span{transform-origin:left center;animation:chart-bar-grow .48s cubic-bezier(.16,.73,.28,1) both}
@@ -1120,7 +1120,7 @@ button.ux-back, .fixture-detail button.ux-back{display:inline-flex;justify-self:
 .heat-grid .heat-cell:is(:focus,:active),#statsPanel .score-dist-cell:is(:focus,:active),#statsPanel .versus-matrix-cell:is(:focus,:active),.odds-point-reveal:is(:focus,:active),.outcome-reveal:active{animation:none}
 @media(prefers-reduced-motion:reduce){:is(.rankbar,.stats-track)>span,.score-dist-track>i,.score-dist-hit-track>i,.prize-progress>span,.coach-record-bar,.heat-grid .heat-cell,#statsPanel .chart-matrix-reveal .score-dist-cell:not(:disabled),#statsPanel .chart-matrix-reveal .versus-matrix-cell:not(:disabled),.chart-stack-in,.outcome-reveal,.odds-point-reveal{animation:none}}
 
-/* V1.7.7 forecast stars and eight-player icon entrance */
+/* V1.7.8 forecast stars and eight-player icon entrance */
 .coach-stars{display:inline-flex;align-items:center;flex-shrink:0;letter-spacing:0;gap:0;white-space:nowrap;line-height:1.2}
 .coach-star{display:inline-block;transform-origin:center center}
 .coach-star-filled{animation:coach-star-pop .32s cubic-bezier(.18,.72,.26,1) both;animation-delay:var(--star-delay,0ms)}
@@ -1139,7 +1139,7 @@ button.ux-back, .fixture-detail button.ux-back{display:inline-flex;justify-self:
 :is(.fixture-item,.stadium-match-button):is(:active,:focus-visible) .distribution :is(.dist-box,.dist-side){animation:none}
 @media(prefers-reduced-motion:reduce){.coach-star-filled,.coach-stars-five,:is(.fixture-item,.stadium-match-button) .distribution .dist-box,:is(.fixture-item,.stadium-match-button) .distribution .dist-side{animation:none}}
 
-/* V1.7.7 private side-bet read-only season overview and match ledger */
+/* V1.7.8 private side-bet read-only season overview and match ledger */
 .side-panel{min-width:0}
 .side-header{display:flex;justify-content:space-between;align-items:center;gap:6px}
 .side-header .score-title{margin:4px 0}
@@ -1182,7 +1182,7 @@ button.ux-back, .fixture-detail button.ux-back{display:inline-flex;justify-self:
 @media(max-width:380px){#scorePanel .side-rank-table{font-size:10px}#scorePanel .side-rank-table :is(th,td){padding:5px 2px}.side-rank-table .score-link{font-size:10px}.side-match-info{flex-wrap:wrap}.side-match-info .match-line{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){.side-net-fill{animation:none}}
 
-/* V1.7.7 settled side-bet corner badges; preserve the original hit-colour circle. */
+/* V1.7.8 settled side-bet corner badges; preserve the original hit-colour circle. */
 :root{--side-badge-profit-bg:#193a2d;--side-badge-profit-ink:#b5f4ce;--side-badge-loss-bg:#49252e;--side-badge-loss-ink:#ffc1cb}
 :root[data-theme=light]{--side-badge-profit-bg:#e3f6e9;--side-badge-profit-ink:#125b39;--side-badge-loss-bg:#fce8ed;--side-badge-loss-ink:#98263b}
 :is(.fixture-item,.stadium-match-button) .distribution.dist-settled{margin-bottom:8px}
@@ -1190,7 +1190,7 @@ button.ux-back, .fixture-detail button.ux-back{display:inline-flex;justify-self:
 :is(.fixture-item,.stadium-match-button) .distribution .dist-net-profit{background:var(--side-badge-profit-bg);color:var(--side-badge-profit-ink)}
 :is(.fixture-item,.stadium-match-button) .distribution .dist-net-loss{background:var(--side-badge-loss-bg);color:var(--side-badge-loss-ink)}
 
-/* V1.7.7 settlement details: show the fourth column only for actual transfers. */
+/* V1.7.8 settlement details: show the fourth column only for actual transfers. */
 .fixture-detail .fixture-side-table{table-layout:auto}
 .fixture-detail .fixture-side-table :is(th,td):nth-child(3),.fixture-detail .fixture-side-table :is(th,td):nth-child(4){text-align:right;white-space:nowrap}
 .fixture-detail .fixture-side-table .detail-pick-wrap{padding-inline:0;max-width:none;min-width:0}
@@ -1199,11 +1199,11 @@ button.ux-back, .fixture-detail button.ux-back{display:inline-flex;justify-self:
 .fixture-detail .fixture-side-note{display:block;text-align:right;font-size:11px;line-height:1.3;margin:5px 2px 6px}
 @media(max-width:380px){.fixture-detail .fixture-side-table{font-size:12px}.fixture-detail .fixture-side-table :is(th,td){padding-inline:3px}.fixture-detail .fixture-side-table .side-money{font-size:11px}.fixture-detail .fixture-side-table .detail-pick-wrap:has(.inline-pick-edit){padding-right:22px}}
 
-/* V1.7.7 show selected player's exact per-match net on collapsed private-bet cards. */
+/* V1.7.8 show selected player's exact per-match net on collapsed private-bet cards. */
 .side-match-head>.side-match-state{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
 .side-match-head>.side-match-state.side-money{font-size:12px;font-weight:750}
 
-/* V1.7.7 calendar transitions are one-shot; headers and dates remain stable. */
+/* V1.7.8 calendar transitions are one-shot; headers and dates remain stable. */
 @keyframes cal-slide-next{from{translate:12px 0;opacity:.55}to{translate:0 0;opacity:1}}
 @keyframes cal-slide-prev{from{translate:-12px 0;opacity:.55}to{translate:0 0;opacity:1}}
 @keyframes cal-mode-in{from{opacity:.55;scale:.985}to{opacity:1;scale:1}}
@@ -1220,7 +1220,7 @@ button.ux-back, .fixture-detail button.ux-back{display:inline-flex;justify-self:
 .calendar-wrap .date-button:active{scale:.94;transition:scale .1s ease-out}
 @media(prefers-reduced-motion:reduce){.cal-motion-next,.cal-motion-prev,.cal-motion-mode,.cal-motion-today,.cal-motion-date,.cal-motion-detail,.calendar-wrap .cal-event-enter,.calendar-wrap .cal-today-flash,.calendar-wrap .cal-today-title{animation:none}.calendar-wrap .date-button:active{scale:1;transition:none}}
 
-/* V1.7.7 navigation and read-only archive entry. */
+/* V1.7.8 navigation and read-only archive entry. */
 .settings-gear[aria-current="page"]{background:var(--selected);color:var(--highlight)}
 .settings-page-head{padding:7px 10px;margin-bottom:8px}
 .settings-page-head .row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px}
@@ -1233,7 +1233,7 @@ button.ux-back, .fixture-detail button.ux-back{display:inline-flex;justify-self:
 @media(max-width:420px){.header-tools{gap:3px}.header-tools .theme-toggle{width:32px;height:34px;min-height:34px}.header-account .account-menu summary{gap:3px;padding-inline:5px}.header-account .account-avatar{display:none}.brand{gap:5px}.brand h1{font-size:19px}}
 @media(max-width:350px){.header-tools .theme-toggle{width:28px}.header-tools .theme-toggle svg{width:18px;height:18px}.brand img{width:27px;height:27px}.brand h1{font-size:17px}}
 
-/* V1.7.7 historical champions and honours. */
+/* V1.7.8 historical champions and honours. */
 .archive-filters{display:flex;gap:6px;margin:8px 0 12px}
 .archive-filters select{flex:1;min-width:0}
 #historyContent select{font:inherit;font-size:13px;padding:7px;border:1px solid var(--line);border-radius:8px;background:var(--control);color:var(--ink)}
@@ -1244,7 +1244,7 @@ button.ux-back, .fixture-detail button.ux-back{display:inline-flex;justify-self:
 .archive-gold{color:var(--medal-gold)}.archive-silver{color:var(--medal-silver)}.archive-bronze{color:var(--medal-bronze)}
 .archive-podium{margin:10px 0 14px}.archive-podium-name{font-size:15px}
 
-/* V1.7.7 historical score comparison and fixture drill-down */
+/* V1.7.8 historical score comparison and fixture drill-down */
 .archive-comparison-table{font-size:12px;table-layout:auto}
 .archive-comparison-table th,.archive-comparison-table td{padding:5px 3px;white-space:nowrap}
 .archive-comparison-table th:nth-child(2),.archive-comparison-table td:nth-child(2){text-align:left}
@@ -1265,7 +1265,7 @@ button.ux-back, .fixture-detail button.ux-back{display:inline-flex;justify-self:
 @media(max-width:360px){.archive-comparison-table th,.archive-comparison-table td{padding-inline:2px;font-size:11px}.archive-player-button{padding-inline:2px;font-size:11px}.archive-record summary{gap:6px}}
 @media(prefers-reduced-motion:reduce){.archive-score-track i{animation:none}}
 
-/* V1.7.7 compare rank and raw pick accuracy, not points across scoring regimes. */
+/* V1.7.8 compare rank and raw pick accuracy, not points across scoring regimes. */
 .archive-trend-wrap{margin:4px 0 8px}.archive-trend-scroll{overflow-x:auto}
 .archive-trend-svg{width:100%;height:auto;max-height:245px;display:block}
 .archive-trend-grid{stroke:var(--line);stroke-width:1}.archive-trend-label{fill:var(--muted);font-size:10px}
@@ -1277,7 +1277,7 @@ button.ux-back, .fixture-detail button.ux-back{display:inline-flex;justify-self:
 .archive-rate-note{display:block;line-height:1.45}
 @media(prefers-reduced-motion:reduce){.archive-trend-line{animation:none}}
 
-/* V1.7.7 archive odds hunter */
+/* V1.7.8 archive odds hunter */
 .archive-hunter{margin:15px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
 .archive-hunter>summary{cursor:pointer;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;list-style:none}
 .archive-hunter>summary::-webkit-details-marker{display:none}.archive-hunter>summary:after{content:'⌄';font-size:18px;color:var(--muted)}.archive-hunter[open]>summary:after{transform:rotate(180deg)}
@@ -1554,7 +1554,7 @@ button.ux-back, .fixture-detail button.ux-back{display:inline-flex;justify-self:
 @media(max-width:360px){.perf-kpi{padding:5px}.perf-kpi strong{font-size:15px}.perf-cache-item{padding:5px;font-size:11px}}
 
 
-/* V1.7.7 stadium view */
+/* V1.7.8 stadium view */
 .fixture-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .fixture-tabs button{min-width:0;white-space:nowrap;padding-inline:5px}
 .stadium-section{display:grid;gap:10px;min-width:0}
@@ -1588,12 +1588,13 @@ button.ux-back, .fixture-detail button.ux-back{display:inline-flex;justify-self:
 .stadium-popup{color:#243341;min-width:180px;max-width:270px}
 .stadium-popup .stadium-match-button{color:#243341;background:#eef3f6;border:1px solid #b7c4cd}
 .stadium-popup .muted{color:#52616e}
-.stadium-popup .result-score{color:#243341}
+/* Use the shared theme-aware result colours; only unplayed scores use the light popup ink. */
+.stadium-popup .result-empty{color:#52616e}
 .stadium-popup .stadium-match-line{font-size:11px}
 @media(max-width:360px){.fixture-tabs button{font-size:11px;padding-inline:2px}.stadium-map-canvas{height:290px}}
 
 
-/* V1.7.7 responsive map: compact chrome, viewport sizing, wide layout, modal expansion. */
+/* V1.7.8 responsive map: compact chrome, viewport sizing, wide layout, modal expansion. */
 .stadium-section{padding:7px;gap:6px;margin-top:5px}
 .stadium-toolbar{gap:4px;flex-wrap:nowrap}
 .stadium-scope{gap:3px;min-width:0}
@@ -1642,7 +1643,7 @@ body.stadium-full-open{overflow:hidden}
 .stadium-popup .distribution .dist-heart,.stadium-popup .distribution .dist-side:not(.dist-net){color:var(--ink)}
 
 
-/* V1.7.7: wider map popups, less wasted inset, fixed header and independent match scrolling. */
+/* V1.7.8: wider map popups, less wasted inset, fixed header and independent match scrolling. */
 .stadium-map-canvas .stadium-leaflet-popup .leaflet-popup-content-wrapper{padding:1px;border-radius:11px}
 .stadium-map-canvas .stadium-leaflet-popup .leaflet-popup-content{margin:8px 9px 9px;line-height:1.35}
 .stadium-map-canvas .stadium-leaflet-popup .leaflet-popup-close-button{top:2px;right:2px;width:25px;height:25px;line-height:25px;font-size:20px}
@@ -1666,7 +1667,7 @@ body.stadium-full-open{overflow:hidden}
 .stadium-popup .stadium-match-button .distribution .dist-box{width:min(100%,23px)}
 
 
-/* V1.7.7 three-way appearance selector, shared header and settings state. */
+/* V1.7.8 three-way appearance selector, shared header and settings state. */
 .theme-menu-anchor{position:relative;flex:none;display:flex;align-items:center}
 .theme-menu{position:absolute;top:calc(100% + 7px);right:0;z-index:70;min-width:158px;padding:5px;display:grid;gap:3px;border:1px solid var(--border);border-radius:11px;background:var(--surface);box-shadow:0 8px 24px #0004}
 .theme-menu button.theme-choice{display:grid;grid-template-columns:19px minmax(0,1fr) 16px;align-items:center;gap:8px;min-height:39px;padding:7px 9px;background:transparent;color:var(--ink);font-size:13px;text-align:left;white-space:nowrap}
@@ -1680,7 +1681,7 @@ body.stadium-full-open{overflow:hidden}
 .theme-setting-choices button[aria-pressed=true]{background:var(--selected);color:var(--highlight);box-shadow:inset 0 0 0 1px var(--accent)}
 @media(max-width:360px){.theme-setting-choices button{padding:5px 6px;font-size:11px}.theme-setting-choices svg{width:14px;height:14px}}
 
-</style></head><body><main><header><div class="brand"><img src="../assets/sw-logo.png" alt="聲威"><div class="brand-copy"><h1>估波王</h1><span id="powerModeBadge" class="power-mode-badge" hidden>管理模式</span><small>V1.7.7 · DEV</small></div></div><div class="header-tools"><button id="refresh" class="theme-toggle refresh-icon" type="button" aria-label="刷新資料" title="刷新資料" hidden disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-2 7.5M20 4v6h-6"/></svg></button><div class="theme-menu-anchor" id="themeMenuAnchor"><button id="themeToggle" class="theme-toggle" type="button" aria-label="外觀設定" aria-haspopup="menu" aria-expanded="false" aria-controls="themeMenu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></button><div id="themeMenu" class="theme-menu" role="menu" aria-label="外觀設定" hidden><button type="button" class="theme-choice" data-theme-choice="system" role="menuitemradio" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span>跟隨系統</span><svg class="theme-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button><button type="button" class="theme-choice" data-theme-choice="light" role="menuitemradio" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>淺色</span><svg class="theme-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button><button type="button" class="theme-choice" data-theme-choice="dark" role="menuitemradio" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg><span>深色</span><svg class="theme-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button></div></div><button id="settingsGear" data-page="more" aria-current="false" class="theme-toggle settings-gear" type="button" aria-label="設定" title="設定"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M10 3h4l.6 2.6 2 .9 2.3-1.4 2 3.5-1.9 1.8v2.3l1.9 1.8-2 3.5-2.3-1.4-2 .9L14 21h-4l-.6-2.6-2-.9-2.3 1.4-2-3.5 1.9-1.8v-2.3L3.1 8.5l2-3.5 2.3 1.4 2-.9Z"/></svg></button><div class="header-account"><button id="login" class="login-button" aria-label="使用 Google 登入" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21v-2a7.5 7.5 0 0 1 15 0v2"/></svg><span>登入</span></button><details id="accountMenu" class="account-menu" hidden><summary aria-label="玩家帳戶及選單"><span class="account-avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21v-2a7.5 7.5 0 0 1 15 0v2"/></svg></span><b id="player">驗證中…</b><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="account-dropdown"><p id="status" role="status" class="muted">正在載入登入功能…</p><button id="accountSettings" class="secondary">設定</button><button id="logout" class="secondary" hidden>登出</button></div></details></div></div></header><p id="msg" role="status" aria-live="polite"></p><div id="homeView"><section id="coachHome"><p class="muted">登入後顯示最新賽事消息。</p></section></div><div id="picksView" hidden><section id="navigation" hidden><div class="fixture-tabs" role="group" aria-label="英超賽事分類"><button data-fixture-mode="calendar">賽程</button><button data-fixture-mode="week">本週</button><button data-fixture-mode="upcoming">未開波</button><button data-fixture-mode="settled">完咗場</button><button data-fixture-mode="map">地圖</button></div><div id="weekTools"><div class="row week-controls"><button id="prev" class="secondary" aria-label="上一週"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button><select id="week" aria-label="賽週" style="font:inherit;padding:12px;border:1px solid #64748b;border-radius:8px;background:#101a29;color:white"></select><button id="next" class="secondary" aria-label="下一週"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button><button id="currentWeek" class="secondary">本週</button></div><div class="fixture-switch row space"><p id="weekInfo" class="muted"></p><div class="view-switch" role="group" aria-label="列表或比較"><button data-layout="list" class="icon-label"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>列表</span></button><button data-layout="matrix" class="icon-label"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg><span>比較</span></button></div></div></div><small id="loadedAt"></small></section><div id="games"></div></div><div id="rankView" hidden><section><div id="rankSticky" class="page-sticky"><div class="score-tabs" role="group" aria-label="積分模式"><button data-score-view="rank">排名</button><button data-score-view="trend">走勢</button><button data-score-view="player">名家</button><button data-score-view="prize">派彩</button><button data-score-view="side">私片</button></div><div id="scoreControls" class="row"></div></div><div id="scorePanel"><p class="muted">登入後載入積分。</p></div><div id="prizeSection" hidden><div class="heading-row"><h2>派彩風雲</h2><small class="muted">獎金預覽</small></div><div id="prizeContent"><p class="muted">登入後載入派彩及獎金。</p></div></div></section></div><div id="statsView" hidden><section aria-label="數據王"><div id="statsSticky" class="page-sticky"><div id="statsNav"></div><div id="statsControls" class="row"></div></div><div id="statsPanel" data-score-mode="stats"><p class="muted">登入後載入數據王。</p></div></section></div><div id="coachView" hidden><section class="coach-section"><div class="coach-nav" id="coachNav" role="group" aria-label="C傅專區分類"></div><div id="coachContent"><p class="muted">登入後載入 C傅專區。</p></div></section></div><div id="historyView" hidden><section class="history-section"><div id="historyTabs" class="history-tabs" role="group" aria-label="威水史分類"><button type="button" data-history-view="champions" aria-pressed="true">王者</button><button type="button" data-history-view="honours" aria-pressed="false">榮譽</button><button type="button" data-history-view="scores" aria-pressed="false">戰績</button><button type="button" data-history-view="hunter" aria-pressed="false">冷門獵人</button><button type="button" data-history-view="money" aria-pressed="false">收支</button></div><div id="historyContent" aria-live="polite"><p class="muted">登入後載入威水史。</p></div></section></div><div id="moreView" hidden><section class="settings-page-head"><div class="row space"><button id="settingsBack" type="button" class="secondary settings-back" aria-label="返回上一頁">‹ 返回</button><h2>設定</h2><span aria-hidden="true"></span></div></section><section class="rules-section"><details id="rulesFold"><summary class="rules-summary"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1ZM12 5v15"/></svg><strong>遊戲規則</strong><small>圖解及原文</small></summary><div id="rulesContent"><p class="muted">登入後載入遊戲規則。</p></div></details></section><section><div class="heading-row"><h2>揀波輪值</h2><small id="roleInfo">未驗證</small></div><div id="rotationContent"><p class="muted">登入後顯示揀波輪值。</p></div></section><section><h2>設定</h2><div id="powerModeSetting" class="power-mode-setting" hidden><label class="power-mode-toggle"><span><strong>Power User 模式</strong><small id="powerModeHint">關閉 · 普通玩家介面</small></span><input id="powerModeToggle" type="checkbox" role="switch" aria-label="啟用 Power User 模式" disabled></label></div><div class="theme-settings"><span>外觀</span><div id="themeSetting" class="theme-setting-choices" role="group" aria-label="外觀設定"><button type="button" class="secondary" data-theme-choice="system" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span>跟隨系統</span></button><button type="button" class="secondary" data-theme-choice="light" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>淺色</span></button><button type="button" class="secondary" data-theme-choice="dark" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg><span>深色</span></button></div></div><label for="tzSelect" style="margin-top:12px">時區</label><select id="tzSelect"><option value="Asia/Hong_Kong">香港時間（預設）</option><option value="Europe/London">英國時間</option><option value="auto">跟隨裝置</option></select><p id="tzHint" class="muted"></p><p class="muted">只改顯示時間，不影響賽週及截止時間。</p></section><section><h2>技術資料</h2><div id="apiSettingsSlot"><details open id="settings"><summary>DEV API 連線設定</summary><p class="muted">首次貼上原有 /exec URL；之後在此瀏覽器自動記住並連線。只接受已核對的 DEV endpoint。</p><input id="endpoint" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec"><button id="load" style="margin-top:12px" disabled>載入全季</button></details></div><details id="timingBox" hidden><summary id="timingSummary">API 效能監測</summary><div id="timingDetail" class="perf-monitor"></div></details><p id="oddsTime" class="muted"></p><small id="backendBuildInfo">Frontend V1.7.7 · Backend 版本待確認 · DEV</small><details class="technical-notice"><summary>使用及同步說明</summary><p>只使用 DEV 副本。賠率為副本最近儲存的快照，並非即時。獲授權玩家可查看所有皇牌及私片標記。Player 只可修改自己的未截止心水；Power User 預設使用普通玩家介面，需在設定主動開啟管理模式。特殊修改必須提供原因並記錄 Audit Log。重新登入或重開頁面會關閉管理模式。此瀏覽器可保留登入及 DEV URL；共用裝置請登出。全季資料只保留於頁面記憶體，切週及篩選不發出 API 請求。手動刷新或返回前景且快照超過15分鐘才重新載入。同步期間請保持網頁開啟。</p></details></section></div></main><nav class="nav" aria-label="主選單"><button data-page="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='m3 10 9-7 9 7v10H3z'/><path d='M9 20v-7h6v7'/></svg>首頁</button><button data-page="picks" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx='12' cy='12' r='9'/><path d='M12 7.6L16.2 10.6 14.6 15.6 9.4 15.6 7.8 10.6Z M12 7.6L12 3.3 M16.2 10.6L20.27 9.31 M14.6 15.6L17.11 19.04 M9.4 15.6L6.89 19.04 M7.8 10.6L3.73 9.31'/></svg>賽事</button><button data-page="rank" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v7a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 14v5m-4 2h8m-7 0v-2h6v2"/></svg>估波王</button><button data-page="stats" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M6 15l5-5 4 3 6-7"/><circle cx="6" cy="15" r=".7"/><circle cx="11" cy="10" r=".7"/><circle cx="15" cy="13" r=".7"/><circle cx="21" cy="6" r=".7"/></svg>數據王</button><button data-page="coach" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M3 4h18v13H9l-6 4zM7 9h10M7 13h7'/></svg>C傅</button><button data-page="history" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h4l3 7M16 3h-4l-3 7"/><circle cx="12" cy="16" r="6"/><path d="m10 16 1.3 1.3 2.7-2.7"/></svg>威水史</button></nav><script type="module">
+</style></head><body><main><header><div class="brand"><img src="../assets/sw-logo.png" alt="聲威"><div class="brand-copy"><h1>估波王</h1><span id="powerModeBadge" class="power-mode-badge" hidden>管理模式</span><small>V1.7.8 · DEV</small></div></div><div class="header-tools"><button id="refresh" class="theme-toggle refresh-icon" type="button" aria-label="刷新資料" title="刷新資料" hidden disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-2 7.5M20 4v6h-6"/></svg></button><div class="theme-menu-anchor" id="themeMenuAnchor"><button id="themeToggle" class="theme-toggle" type="button" aria-label="外觀設定" aria-haspopup="menu" aria-expanded="false" aria-controls="themeMenu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></button><div id="themeMenu" class="theme-menu" role="menu" aria-label="外觀設定" hidden><button type="button" class="theme-choice" data-theme-choice="system" role="menuitemradio" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span>跟隨系統</span><svg class="theme-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button><button type="button" class="theme-choice" data-theme-choice="light" role="menuitemradio" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>淺色</span><svg class="theme-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button><button type="button" class="theme-choice" data-theme-choice="dark" role="menuitemradio" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg><span>深色</span><svg class="theme-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button></div></div><button id="settingsGear" data-page="more" aria-current="false" class="theme-toggle settings-gear" type="button" aria-label="設定" title="設定"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M10 3h4l.6 2.6 2 .9 2.3-1.4 2 3.5-1.9 1.8v2.3l1.9 1.8-2 3.5-2.3-1.4-2 .9L14 21h-4l-.6-2.6-2-.9-2.3 1.4-2-3.5 1.9-1.8v-2.3L3.1 8.5l2-3.5 2.3 1.4 2-.9Z"/></svg></button><div class="header-account"><button id="login" class="login-button" aria-label="使用 Google 登入" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21v-2a7.5 7.5 0 0 1 15 0v2"/></svg><span>登入</span></button><details id="accountMenu" class="account-menu" hidden><summary aria-label="玩家帳戶及選單"><span class="account-avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21v-2a7.5 7.5 0 0 1 15 0v2"/></svg></span><b id="player">驗證中…</b><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="account-dropdown"><p id="status" role="status" class="muted">正在載入登入功能…</p><button id="accountSettings" class="secondary">設定</button><button id="logout" class="secondary" hidden>登出</button></div></details></div></div></header><p id="msg" role="status" aria-live="polite"></p><div id="homeView"><section id="coachHome"><p class="muted">登入後顯示最新賽事消息。</p></section></div><div id="picksView" hidden><section id="navigation" hidden><div class="fixture-tabs" role="group" aria-label="英超賽事分類"><button data-fixture-mode="calendar">賽程</button><button data-fixture-mode="week">本週</button><button data-fixture-mode="upcoming">未開波</button><button data-fixture-mode="settled">完咗場</button><button data-fixture-mode="map">地圖</button></div><div id="weekTools"><div class="row week-controls"><button id="prev" class="secondary" aria-label="上一週"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button><select id="week" aria-label="賽週" style="font:inherit;padding:12px;border:1px solid #64748b;border-radius:8px;background:#101a29;color:white"></select><button id="next" class="secondary" aria-label="下一週"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button><button id="currentWeek" class="secondary">本週</button></div><div class="fixture-switch row space"><p id="weekInfo" class="muted"></p><div class="view-switch" role="group" aria-label="列表或比較"><button data-layout="list" class="icon-label"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>列表</span></button><button data-layout="matrix" class="icon-label"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg><span>比較</span></button></div></div></div><small id="loadedAt"></small></section><div id="games"></div></div><div id="rankView" hidden><section><div id="rankSticky" class="page-sticky"><div class="score-tabs" role="group" aria-label="積分模式"><button data-score-view="rank">排名</button><button data-score-view="trend">走勢</button><button data-score-view="player">名家</button><button data-score-view="prize">派彩</button><button data-score-view="side">私片</button></div><div id="scoreControls" class="row"></div></div><div id="scorePanel"><p class="muted">登入後載入積分。</p></div><div id="prizeSection" hidden><div class="heading-row"><h2>派彩風雲</h2><small class="muted">獎金預覽</small></div><div id="prizeContent"><p class="muted">登入後載入派彩及獎金。</p></div></div></section></div><div id="statsView" hidden><section aria-label="數據王"><div id="statsSticky" class="page-sticky"><div id="statsNav"></div><div id="statsControls" class="row"></div></div><div id="statsPanel" data-score-mode="stats"><p class="muted">登入後載入數據王。</p></div></section></div><div id="coachView" hidden><section class="coach-section"><div class="coach-nav" id="coachNav" role="group" aria-label="C傅專區分類"></div><div id="coachContent"><p class="muted">登入後載入 C傅專區。</p></div></section></div><div id="historyView" hidden><section class="history-section"><div id="historyTabs" class="history-tabs" role="group" aria-label="威水史分類"><button type="button" data-history-view="champions" aria-pressed="true">王者</button><button type="button" data-history-view="honours" aria-pressed="false">榮譽</button><button type="button" data-history-view="scores" aria-pressed="false">戰績</button><button type="button" data-history-view="hunter" aria-pressed="false">冷門獵人</button><button type="button" data-history-view="money" aria-pressed="false">收支</button></div><div id="historyContent" aria-live="polite"><p class="muted">登入後載入威水史。</p></div></section></div><div id="moreView" hidden><section class="settings-page-head"><div class="row space"><button id="settingsBack" type="button" class="secondary settings-back" aria-label="返回上一頁">‹ 返回</button><h2>設定</h2><span aria-hidden="true"></span></div></section><section class="rules-section"><details id="rulesFold"><summary class="rules-summary"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1ZM12 5v15"/></svg><strong>遊戲規則</strong><small>圖解及原文</small></summary><div id="rulesContent"><p class="muted">登入後載入遊戲規則。</p></div></details></section><section><div class="heading-row"><h2>揀波輪值</h2><small id="roleInfo">未驗證</small></div><div id="rotationContent"><p class="muted">登入後顯示揀波輪值。</p></div></section><section><h2>設定</h2><div id="powerModeSetting" class="power-mode-setting" hidden><label class="power-mode-toggle"><span><strong>Power User 模式</strong><small id="powerModeHint">關閉 · 普通玩家介面</small></span><input id="powerModeToggle" type="checkbox" role="switch" aria-label="啟用 Power User 模式" disabled></label></div><div class="theme-settings"><span>外觀</span><div id="themeSetting" class="theme-setting-choices" role="group" aria-label="外觀設定"><button type="button" class="secondary" data-theme-choice="system" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span>跟隨系統</span></button><button type="button" class="secondary" data-theme-choice="light" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>淺色</span></button><button type="button" class="secondary" data-theme-choice="dark" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg><span>深色</span></button></div></div><label for="tzSelect" style="margin-top:12px">時區</label><select id="tzSelect"><option value="Asia/Hong_Kong">香港時間（預設）</option><option value="Europe/London">英國時間</option><option value="auto">跟隨裝置</option></select><p id="tzHint" class="muted"></p><p class="muted">只改顯示時間，不影響賽週及截止時間。</p></section><section><h2>技術資料</h2><div id="apiSettingsSlot"><details open id="settings"><summary>DEV API 連線設定</summary><p class="muted">首次貼上原有 /exec URL；之後在此瀏覽器自動記住並連線。只接受已核對的 DEV endpoint。</p><input id="endpoint" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec"><button id="load" style="margin-top:12px" disabled>載入全季</button></details></div><details id="timingBox" hidden><summary id="timingSummary">API 效能監測</summary><div id="timingDetail" class="perf-monitor"></div></details><p id="oddsTime" class="muted"></p><small id="backendBuildInfo">Frontend V1.7.8 · Backend 版本待確認 · DEV</small><details class="technical-notice"><summary>使用及同步說明</summary><p>只使用 DEV 副本。賠率為副本最近儲存的快照，並非即時。獲授權玩家可查看所有皇牌及私片標記。Player 只可修改自己的未截止心水；Power User 預設使用普通玩家介面，需在設定主動開啟管理模式。特殊修改必須提供原因並記錄 Audit Log。重新登入或重開頁面會關閉管理模式。此瀏覽器可保留登入及 DEV URL；共用裝置請登出。全季資料只保留於頁面記憶體，切週及篩選不發出 API 請求。手動刷新或返回前景且快照超過15分鐘才重新載入。同步期間請保持網頁開啟。</p></details></section></div></main><nav class="nav" aria-label="主選單"><button data-page="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='m3 10 9-7 9 7v10H3z'/><path d='M9 20v-7h6v7'/></svg>首頁</button><button data-page="picks" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx='12' cy='12' r='9'/><path d='M12 7.6L16.2 10.6 14.6 15.6 9.4 15.6 7.8 10.6Z M12 7.6L12 3.3 M16.2 10.6L20.27 9.31 M14.6 15.6L17.11 19.04 M9.4 15.6L6.89 19.04 M7.8 10.6L3.73 9.31'/></svg>賽事</button><button data-page="rank" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v7a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 14v5m-4 2h8m-7 0v-2h6v2"/></svg>估波王</button><button data-page="stats" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M6 15l5-5 4 3 6-7"/><circle cx="6" cy="15" r=".7"/><circle cx="11" cy="10" r=".7"/><circle cx="15" cy="13" r=".7"/><circle cx="21" cy="6" r=".7"/></svg>數據王</button><button data-page="coach" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M3 4h18v13H9l-6 4zM7 9h10M7 13h7'/></svg>C傅</button><button data-page="history" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h4l3 7M16 3h-4l-3 7"/><circle cx="12" cy="16" r="6"/><path d="m10 16 1.3 1.3 2.7-2.7"/></svg>威水史</button></nav><script type="module">
 const $=id=>document.getElementById(id),login=$('login'),logout=$('logout'),load=$('load'),games=$('games');
 let sideWeek='all',sidePlayer='all',sideFilter='all',sideLimit=10,sideExpanded=null;
 let historyView='champions',settingsReturnPage='home',historySeason='',historyStage='final',historyHonourScope='all',historyTrendMetric='rank',historyScorePlayer='',historyScoreWeek='all',historyScoreLimit=12,archiveHunterStage='final',archiveHunterSeason='all',archiveHunterMode='hda',archiveHunterSort='max',archiveHunterPlayer='all',archiveMoneySeason='all',archiveMoneyMetric='total',archiveMoneyPlayer='';
@@ -2084,7 +2085,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&accountMenu.open){a
 function message(t,cls=''){ $('msg').textContent=t;$('msg').className=cls }
 function controls(){load.disabled=busy||!auth.currentUser;logout.disabled=busy;games.querySelectorAll('input,button').forEach(el=>el.disabled=busy||el.dataset.locked==='true')}
 function node(tag,text,cls){const el=document.createElement(tag);if(text!==undefined)el.textContent=String(text);if(cls)el.className=cls;return el}
-function clear(){stadiumMapCleanup();stadiumMapReset();sideWeek='all';sidePlayer='all';sideFilter='all';sideLimit=10;sideExpanded=null;resetCoachNav();$('prizeSection').hidden=true;$('scorePanel').hidden=false;$('prizeContent').replaceChildren(node('p','登入後載入派彩及獎金。','muted'));$('coachHome').hidden=false;$('coachHome').replaceChildren(node('p','登入後顯示最新賽事消息。','muted'));$('coachNav').replaceChildren();$('coachContent').replaceChildren(node('p','登入後載入 C傅專區。','muted'));$('rulesFold').open=false;$('rulesContent').replaceChildren(node('p','登入後載入遊戲規則。','muted'));powerMode=false;$('powerModeSetting').hidden=true;$('powerModeToggle').checked=false;$('powerModeToggle').disabled=true;$('powerModeBadge').hidden=true;$('rotationContent').replaceChildren(node('p','登入後顯示揀波輪值。','muted'));$('roleInfo').textContent='未驗證';for(const el of games.querySelectorAll('dialog[open]'))el.close();snapshot=null;resetHistoryNav();selectedFixture=null;calendarDate=null;calendarZone=null;calendarMotion='';fixtureMode='week';fixtureLayout='list';matrixMode='picks';scoreView='rank';scoreMatchFromWeekly=false;scoreReturnPage='picks';scoreWeek=null;scorePlayer=null;statsWindow='all';statsSort='hda';statsDetail=null;statsReturn=null;statsSection='performance';profileA=null;profileB=null;heatPage=null;heatCell=null;heatPlayer=null;heatStreak=null;versusA=null;versusB=null;versusFilter=null;versusMatrixMetric='sameHda';honourSelected=null;statsCategory='match';matchStatsTab='hda';matchStatsDirection=null;scoreDistMode='result';scoreDistPlayer='all';scoreDistSelection=null;scoreDistExpanded=false;oddsSelection=null;oddsListExpanded=false;oddsChart=null;$('statsNav').replaceChildren();$('statsControls').replaceChildren();$('statsPanel').replaceChildren(node('p','登入後載入數據王。','muted'));selectedTrendPlayers.clear();$('scoreControls').replaceChildren();$('scorePanel').replaceChildren(node('p','登入後載入積分。','muted'));needsReload=false;selectedWeek=null;pending=null;$('navigation').hidden=true;games.replaceChildren();$('player').textContent='未驗證';$('timingBox').hidden=true;$('timingDetail').replaceChildren();$('backendBuildInfo').textContent='Frontend V1.7.7 · Backend 版本待確認 · DEV';$('oddsTime').textContent=''}
+function clear(){stadiumMapCleanup();stadiumMapReset();sideWeek='all';sidePlayer='all';sideFilter='all';sideLimit=10;sideExpanded=null;resetCoachNav();$('prizeSection').hidden=true;$('scorePanel').hidden=false;$('prizeContent').replaceChildren(node('p','登入後載入派彩及獎金。','muted'));$('coachHome').hidden=false;$('coachHome').replaceChildren(node('p','登入後顯示最新賽事消息。','muted'));$('coachNav').replaceChildren();$('coachContent').replaceChildren(node('p','登入後載入 C傅專區。','muted'));$('rulesFold').open=false;$('rulesContent').replaceChildren(node('p','登入後載入遊戲規則。','muted'));powerMode=false;$('powerModeSetting').hidden=true;$('powerModeToggle').checked=false;$('powerModeToggle').disabled=true;$('powerModeBadge').hidden=true;$('rotationContent').replaceChildren(node('p','登入後顯示揀波輪值。','muted'));$('roleInfo').textContent='未驗證';for(const el of games.querySelectorAll('dialog[open]'))el.close();snapshot=null;resetHistoryNav();selectedFixture=null;calendarDate=null;calendarZone=null;calendarMotion='';fixtureMode='week';fixtureLayout='list';matrixMode='picks';scoreView='rank';scoreMatchFromWeekly=false;scoreReturnPage='picks';scoreWeek=null;scorePlayer=null;statsWindow='all';statsSort='hda';statsDetail=null;statsReturn=null;statsSection='performance';profileA=null;profileB=null;heatPage=null;heatCell=null;heatPlayer=null;heatStreak=null;versusA=null;versusB=null;versusFilter=null;versusMatrixMetric='sameHda';honourSelected=null;statsCategory='match';matchStatsTab='hda';matchStatsDirection=null;scoreDistMode='result';scoreDistPlayer='all';scoreDistSelection=null;scoreDistExpanded=false;oddsSelection=null;oddsListExpanded=false;oddsChart=null;$('statsNav').replaceChildren();$('statsControls').replaceChildren();$('statsPanel').replaceChildren(node('p','登入後載入數據王。','muted'));selectedTrendPlayers.clear();$('scoreControls').replaceChildren();$('scorePanel').replaceChildren(node('p','登入後載入積分。','muted'));needsReload=false;selectedWeek=null;pending=null;$('navigation').hidden=true;games.replaceChildren();$('player').textContent='未驗證';$('timingBox').hidden=true;$('timingDetail').replaceChildren();$('backendBuildInfo').textContent='Frontend V1.7.8 · Backend 版本待確認 · DEV';$('oddsTime').textContent=''}
 function picture(url){try{const u=new URL(url);if(u.protocol!=='https:'||u.hostname!=='resources.premierleague.com')return null;const img=document.createElement('img');img.src=u.href;img.alt='';img.referrerPolicy='no-referrer';return img}catch{return null}}
 
 /* Shared DOM helpers for archive and authenticated app. */
@@ -2155,7 +2156,7 @@ function perfRender(action,sample,success){
 function showTiming(action,t,ms,d={}){
  const sample=perfSample(t,ms,d),ok=d.success===true;
  if(action==='miniLoad'&&ok)perfRemember(sample);
- if(action==='miniLoad')$('backendBuildInfo').textContent='Frontend V1.7.7 · Backend '+(sample.build?'V'+sample.build:'未回傳版本')+' · DEV';
+ if(action==='miniLoad')$('backendBuildInfo').textContent='Frontend V1.7.8 · Backend '+(sample.build?'V'+sample.build:'未回傳版本')+' · DEV';
  $('timingBox').hidden=false;$('timingSummary').textContent=(action==='miniLoad'?'載入':'操作')+'：'+perfSec(sample.ms)+'（端到端）'+(ok?'':' · 未成功');
  perfRender(action,sample,ok);
 }
@@ -4276,7 +4277,7 @@ function matrixFixtureHeader(d,original){
 }
 function makeMatrix(d,matches){matches=matches.slice().sort((a,b)=>a.game-b.game);const panel=node('section'),bar=node('div',undefined,'matrix-toolbar'),flip=iconLabel(node('button',undefined,'secondary'),'swap',matrixMode==='picks'?'顯示得分':'顯示心水');flip.addEventListener('click',()=>{matrixMode=matrixMode==='picks'?'points':'picks';renderWeek()});const weekly=node('button','本週得分','secondary');weekly.addEventListener('click',()=>openScores('weekly',selectedWeek));bar.append(flip,weekly);if(canBatchFixtures(d,selectedWeek))bar.append(batchFixtureButton(d,selectedWeek));bar.classList.add('fixture-local-sticky');bar.append(uxInfoButton('心水比較',['@ 皇牌 · $ 私片','左右掃切換賽週；撳賽事表頭查看詳情，撳得分查看計分明細。']));panel.append(bar);const table=node('table',undefined,'score-matrix '+(matrixMode==='points'?'points-matrix':'')),head=node('thead'),hr=node('tr'),first=node('th','玩家');first.scope='col';hr.append(first);for(const original of matches)hr.append(matrixFixtureHeader(d,original));if(matrixMode==='points')hr.append(node('th','總分','matrix-total'));head.append(hr);table.append(head);const tbody=node('tbody');for(const player of playerOrder){const tr=node('tr',undefined,player===d.player?'own-row':''),label=node('th',player);label.scope='row';tr.append(label);for(const original of matches){const m=withPending(original),td=node('td'),p=m.picks?.find(x=>x.player===player),own=player===d.player;if(matrixMode==='points'){td.append(pointsCell(m,player,d.player,true))}else if(canEditPick(d,original,player)){const wrap=node('span',undefined,'detail-pick-wrap matrix-pick-wrap');wrap.append(pickLabel(m,player,d.player),inlinePickEdit(d,original,player));td.append(wrap)}else{td.append(pickLabel(m,player,d.player));if(own&&pending&&pending.key===m.key)td.append(node('div','同步中','pending'))}tr.append(td)}if(matrixMode==='points')tr.append(node('td',scoreFmt(weeklyTotal(matches,player)),'matrix-total'));tbody.append(tr)}table.append(tbody);panel.append(table);return panel}
 
-// V1.7.7 — public stadium geography, isolated from authenticated data and write paths.
+// V1.7.8 — public stadium geography, isolated from authenticated data and write paths.
 // Coordinates: FCHD 2025–26 football gazetteer; roster follows the game's Fixture List.
 // https://fchd.info/maps/GAZ.htm — approximate home ground centres, not gate locations.
 const STADIUMS=Object.freeze({
