@@ -1,0 +1,13 @@
+{
+  "environment": "PROD",
+  "enabled": true,
+  "endpoint": "https://script.google.com/macros/s/AKfycbxlvCtTeJ5FVpRZ3eS7FQja2_eo3TDb3EIOTQlufLK5s8pUzlH5l0r3pSwdGZDXWANIXQ/exec",
+  "firebase": {
+    "apiKey": "AIzaSyCAZxj9qtfCayjNoe58RL1vhSBFhfEr_pQ",
+    "authDomain": "singwai-epl-prod.firebaseapp.com",
+    "projectId": "singwai-epl-prod",
+    "storageBucket": "singwai-epl-prod.firebasestorage.app",
+    "messagingSenderId": "1031675212071",
+    "appId": "1:1031675212071:web:5dade6d06b99f29019b902"
+  }
+}
