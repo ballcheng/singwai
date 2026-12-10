@@ -1,1 +1,4 @@
-{"version":"2.0.0.1","environment":"PROD"}
+{
+  "version": "2.0.0.2",
+  "environment": "PROD"
+}
