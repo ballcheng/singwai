@@ -3,11 +3,11 @@
   "enabled": false,
   "endpoint": "",
   "firebase": {
-    "projectId": "",
-    "authDomain": "",
-    "apiKey": "",
-    "appId": "",
-    "messagingSenderId": "",
-    "storageBucket": ""
+    "apiKey": "AIzaSyCAZxj9qtfCayjNoe58RL1vhSBFhfEr_pQ",
+    "authDomain": "singwai-epl-prod.firebaseapp.com",
+    "projectId": "singwai-epl-prod",
+    "storageBucket": "singwai-epl-prod.firebasestorage.app",
+    "messagingSenderId": "1031675212071",
+    "appId": "1:1031675212071:web:5dade6d06b99f29019b902"
   }
 }
