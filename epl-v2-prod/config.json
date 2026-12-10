@@ -1,0 +1,13 @@
+{
+  "environment": "PROD",
+  "enabled": false,
+  "endpoint": "",
+  "firebase": {
+    "projectId": "",
+    "authDomain": "",
+    "apiKey": "",
+    "appId": "",
+    "messagingSenderId": "",
+    "storageBucket": ""
+  }
+}
