@@ -1,7 +1,7 @@
 {
   "environment": "PROD",
-  "enabled": true,
-  "endpoint": "https://script.google.com/macros/s/AKfycbxlvCtTeJ5FVpRZ3eS7FQja2_eo3TDb3EIOTQlufLK5s8pUzlH5l0r3pSwdGZDXWANIXQ/exec",
+  "enabled": false,
+  "endpoint": "",
   "firebase": {
     "apiKey": "AIzaSyCAZxj9qtfCayjNoe58RL1vhSBFhfEr_pQ",
     "authDomain": "singwai-epl-prod.firebaseapp.com",
