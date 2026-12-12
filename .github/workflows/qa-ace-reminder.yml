@@ -1,0 +1,36 @@
+name: Ace reminder frontend QA
+on:
+  push:
+    branches: [qa/prod-v2.0.0.10-ace-reminder]
+    paths: ['.github/workflows/qa-ace-reminder.yml']
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax and summary regression tests
+        run: |
+          node --input-type=commonjs <<'JS'
+          const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),cp=require('child_process');
+          const html=fs.readFileSync('epl-v2-prod/index.html','utf8');
+          const scripts=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)];
+          assert.equal(scripts.length,2);
+          for(const [,attrs,body] of scripts){const p='/tmp/ace-check.'+(attrs.includes('module')?'mjs':'cjs');fs.writeFileSync(p,body);cp.execFileSync('node',['--check',p]);}
+          console.log('PASS inline JS syntax');
+          const source=html.slice(html.indexOf('function weekAceSummary('),html.indexOf('function renderWeekAceReminder('));
+          const players=['榮','Tico','Allen','聲','倫','指藍','狼','水'];
+          const ctx={playerOrder:players,pickDirection:s=>typeof s==='string'&&/^\d+:\d+$/.test(s)?'home':'empty',appWeek:15,busy:false,saving:false,editorRecoveryBlocked:()=>false,canBulkPicks:()=>true};
+          vm.createContext(ctx);vm.runInContext(source,ctx);
+          const pick=(player,score,ace=false)=>({player,score,ace});
+          const m=(week,key,picks)=>({week,key,picks});
+          const d={player:'榮',matches:[m(15,'a',[pick('榮','1:0'),pick('Tico','2:0',true),pick('Allen','',true),pick('聲','0:0')]),m(15,'b',[pick('聲','1:2',true)]),m(14,'c',[pick('榮','1:1',true),pick('倫','0:0')]),m(16,'',[pick('榮','2:0')])]};
+          const q=w=>JSON.parse(JSON.stringify(ctx.weekAceSummary(d,w)));
+          assert.deepEqual(q(15).missing,['榮']);assert.deepEqual(q(15).used,['Tico','聲']);assert(q(15).noPicks.includes('Allen'));console.log('PASS current week, cross-match ace, invalid empty ace excluded');
+          assert.deepEqual(q(14).missing,['倫']);assert.deepEqual(q(14).used,['榮']);console.log('PASS historical isolation');
+          assert.equal(q(16).missing.length,0);assert.equal(q(17).missing.length,0);console.log('PASS unselected and absent weeks');
+          assert(ctx.weekAceOwnActionable(d,15,q(15)));assert(!ctx.weekAceOwnActionable(d,14,q(14)));ctx.canBulkPicks=()=>false;assert(!ctx.weekAceOwnActionable(d,15,q(15)));ctx.canBulkPicks=()=>true;ctx.editorRecoveryBlocked=()=>true;assert(!ctx.weekAceOwnActionable(d,15,q(15)));console.log('PASS current-only edit, locked and recovery guards');
+          assert.equal(JSON.parse(fs.readFileSync('epl-v2-prod/version.json')).version,'2.0.0.10');assert(html.includes('const PWA_BUILD=\'2.0.0.10\''));assert(html.includes('snapshot?.capabilities?.productionWrites!==1'));assert(html.includes('class="week-select-shell"'));assert(html.includes('aceMissing.has(player)'));console.log('PASS version, existing write guard and UI hooks');
+          JS
