@@ -1,0 +1,39 @@
+name: Closed week ace QA
+on:
+  push:
+    branches: [qa/prod-v2.0.0.11-ace-closed]
+    paths: ['.github/workflows/qa-ace-closed.yml']
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax and ace closure checks
+        run: |
+          node --input-type=commonjs <<'JS'
+          const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),cp=require('child_process');
+          const html=fs.readFileSync('epl-v2-prod/index.html','utf8');
+          const scripts=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)];
+          assert.equal(scripts.length,2);
+          for(const [,attrs,body] of scripts){const p='/tmp/ace-check.'+(attrs.includes('module')?'mjs':'cjs');fs.writeFileSync(p,body);cp.execFileSync('node',['--check',p]);}
+          console.log('PASS JS syntax');
+          const players=['榮','Tico','Allen','聲','倫','指藍','狼','水'];
+          const ctx={playerOrder:players,Date,appWeek:15,busy:false,saving:false,editorRecoveryBlocked:()=>false,canBulkPicks:()=>true};
+          vm.createContext(ctx);
+          for(const name of ['state','pickDirection']){const line=html.split('\n').find(l=>l.startsWith('function '+name+'('));assert(line);vm.runInContext(line,ctx);}
+          vm.runInContext(html.slice(html.indexOf('function weekAceSummary('),html.indexOf('function renderWeekAceReminder(')),ctx);
+          const p=(player,score,ace=false)=>({player,score,ace});
+          const past=Date.now()-10000,future=Date.now()+60000;
+          const m=(week,game,kickoffAt,picks=[],key='x',result='')=>({week,game,key,kickoffAt,picks,result});
+          const fixtures=[m(15,1,past,[p('榮','1:0'),p('Tico','2:0',true),p('Allen','',true)],'a','2:0'),m(15,2,past,[p('聲','0:0')]),m(15,3,future,[p('聲','1:2',true)])];
+          const d={player:'榮',matches:fixtures};const q=(week=15)=>JSON.parse(JSON.stringify(ctx.weekAceSummary(d,week)));
+          assert.equal(q().closed,false);assert.deepEqual(q().missing,['榮']);assert.equal(q().noPicks.length,5);assert(ctx.weekAceOwnActionable(d,15,q()));console.log('PASS active week excludes fully absent players');
+          fixtures[2].kickoffAt=past;assert.equal(q().closed,true);assert.equal(q().used.length,2);assert.equal(q().missing.length,6);assert(q().missing.includes('Allen'));assert(!ctx.weekAceOwnActionable(d,15,q()));console.log('PASS final kickoff counts all eight, excludes invalid empty ace, disables edit');
+          d.matches=fixtures.map(f=>({...f,week:14,result:'1:0',kickoffAt:undefined}));assert(q(14).closed);assert.equal(q(14).missing.length,6);assert(!ctx.weekAceOwnActionable(d,14,q(14)));console.log('PASS completed historical week even without kickoff timestamp');
+          d.matches=[m(15,1,past),m(15,2,past),m(15,3,undefined,[],'')];assert(!q().closed);assert.equal(q().missing.length,0);d.matches[2].key='c';assert(!q().closed);assert.equal(q().missing.length,0);console.log('PASS incomplete and unknown kickoff do not imply closure');
+          d.matches=[m(15,1,past),m(15,2,past),m(15,3,past)];assert.equal(q().missing.length,8);d.matches[0].picks=players.map(x=>p(x,'0:0',true));assert.equal(q().missing.length,0);console.log('PASS all absent and all used extremes');
+          assert(html.includes('syncWeekAceMatrix(q,selectedWeek)'));assert(html.includes('setMatrixAceMark(label,aceSummary.missing,aceSummary.noPicks)'));assert(html.includes('完全未估波（'));assert(html.includes('snapshot?.capabilities?.productionWrites!==1'));assert.equal(JSON.parse(fs.readFileSync('epl-v2-prod/version.json')).version,'2.0.0.11');console.log('PASS UI hooks, write guard, version');
+          JS
