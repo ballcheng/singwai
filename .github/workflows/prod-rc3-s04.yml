@@ -1,0 +1,37 @@
+name: PROD RC3 S04 safety smoke
+on:
+  push:
+    branches:
+      - qa/prod-rc3-s04
+    paths:
+      - '.github/workflows/prod-rc3-s04.yml'
+permissions: {}
+jobs:
+  read-only-guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify health and seven unauthenticated action-only requests
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, urllib.request
+          url = 'https://script.google.com/macros/s/AKfycbxlvCtTeJ5FVpRZ3eS7FQja2_eo3TDb3EIOTQlufLK5s8pUzlH5l0r3pSwdGZDXWANIXQ/exec'
+          def call(action=None):
+              data = None if action is None else json.dumps({'action': action}).encode()
+              req = urllib.request.Request(url, data=data, headers={'Content-Type': 'application/json'} if data is not None else {})
+              with urllib.request.urlopen(req, timeout=20) as res:
+                  return json.load(res)
+          def health():
+              d = call()
+              assert d.get('success') is True and d.get('environment') == 'PROD' and d.get('service') == 'SingWaiWebAPI' and d.get('backendVersion') == '2.0.0.6' and d.get('productionWrites') is False, 'Health gate failed; stop without further requests'
+              print('Health gate PASS; productionWrites=false', flush=True)
+          health()
+          actions = ['batchSavePicks', 'adminSave', 'selectFixture', 'batchSelectFixtures', 'overrideKickoff', 'saveResult', 'requestResultSync']
+          for i, action in enumerate(actions, 1):
+              d = call(action)
+              print(json.dumps({'test': 'S04.%02d' % i, 'action': action, **{k:d.get(k) for k in ['success','code','environment','backendVersion','service']}}, ensure_ascii=True), flush=True)
+              assert d.get('success') is False and d.get('code') == 'PROD_READ_ONLY' and d.get('environment') == 'PROD' and d.get('backendVersion') == '2.0.0.6' and d.get('service') == 'SingWaiWebAPI', 'Unexpected result; stop'
+          health()
+          print('7/7 PASS', flush=True)
+          PY
