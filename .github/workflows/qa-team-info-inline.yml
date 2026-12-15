@@ -1,0 +1,27 @@
+name: Team info inline QA
+on:
+  push:
+    branches: [qa/team-info-inline-v2.1.0.1]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          node <<'JS'
+          const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),cp=require('child_process');
+          const h=fs.readFileSync('epl-v21-dev/index.html','utf8');
+          for(const [,attrs,body] of h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)){const p='/tmp/check.'+(attrs.includes('module')?'mjs':'cjs');fs.writeFileSync(p,body);cp.execFileSync('node',['--check',p])}
+          console.log('PASS syntax');
+          const filters=[],controls=[];
+          const ctx={statsCategory:'team',statsHelpNotes:[],renderStatsContent(){ctx.statsHelpNotes.push('help')},$:id=>id==='statsPanel'?{querySelector:()=>({append:b=>filters.push(b)})}:{append:b=>controls.push(b)},uxInfoButton:(title,notes)=>({title,notes}),syncStickyHeaders(){},scheduleScoreFit(){}};
+          vm.createContext(ctx);vm.runInContext(h.slice(h.indexOf('function renderStatsPage(){'),h.indexOf('function stickyBudget(')),ctx);
+          ctx.renderStatsPage();assert.equal(filters.length,1);assert.equal(controls.length,0);assert.equal(filters[0].title,'球隊分析');
+          ctx.statsCategory='match';ctx.matchStatsTab='hda';ctx.renderStatsPage();assert.equal(controls.length,1);assert.equal(filters.length,1);console.log('PASS team help inline and other tabs unchanged');
+          assert(h.includes('minmax(0,1.5fr) 34px'));assert(h.includes('minmax(0,1.25fr) 30px'));assert(h.includes('const PROD_RC3_WRITE_RELEASE=false;'));assert(h.includes("if(action!=='miniLoad')throw Error('PROD_READ_ONLY')"));assert.equal(JSON.parse(fs.readFileSync('epl-v21-dev/version.json')).version,'2.1.0.1');
+          const diff=cp.execFileSync('git',['diff','--name-only','340dc2a18d7f0930b0a9e46324ede1e9c70f9787','HEAD'],{encoding:'utf8'}).trim().split('\n');assert(diff.every(p=>['epl-v21-dev/index.html','epl-v21-dev/version.json','.github/workflows/qa-team-info-inline.yml'].includes(p)));console.log('PASS narrow-screen CSS, DEV-only change and write guard');
+          JS
