@@ -1,0 +1,39 @@
+name: Team analytics DEV QA
+on:
+  push:
+    branches: [qa/team-analytics-v2.1.0]
+    paths: ['.github/workflows/qa-team-analytics.yml']
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Syntax, statistics, read-only isolation
+        run: |
+          node <<'JS'
+          const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),cp=require('child_process');
+          const h=fs.readFileSync('epl-v21-dev/index.html','utf8');
+          for(const [,attrs,body] of h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)){const path='/tmp/team-check.'+(attrs.includes('module')?'mjs':'cjs');fs.writeFileSync(path,body);cp.execFileSync('node',['--check',path]);}
+          console.log('PASS JS syntax');
+          const players=['榮','Tico','Allen','聲','倫','指藍','狼','水'];
+          const ctx={playerOrder:players};vm.createContext(ctx);
+          const slice=(a,b)=>h.slice(h.indexOf(a),h.indexOf(b,h.indexOf(a)));
+          vm.runInContext(slice('function archiveParsePick(','function archiveHitStats('),ctx);
+          vm.runInContext(slice('function archiveOddsPair(','function archiveMedian('),ctx);
+          vm.runInContext(slice('function archiveFixtureTeams(','function archiveClubCrest('),ctx);
+          ctx.archiveModel=d=>d;
+          vm.runInContext(slice('let teamSeason=','function renderTeamAnalytics('),ctx);
+          const makeSeason=(season)=>({season,stages:[{id:'final',scoreValid:true,records:Array.from({length:114},(_,i)=>players.map((player,j)=>({week:Math.floor(i/3)+1,game:i%3+1,fixture:'['+(Math.floor(i/3)+1)+'] #'+(i%3+1)+' A v B',result:'2:1',odds:'2 / 8',player,pick:j===0?'2:1&@ ':j===1?'1:0$':j===2?'0:0':j===3?'2:1:$@':'-:-'}))).flat()}]});
+          const d={historyData:{seasons:[makeSeason('24/25'),makeSeason('25/26'),makeSeason('23/24')]},matches:[{key:'k',week:1,game:1,home:'B',away:'A',result:'0:1',picks:[{player:'榮',score:'0:1',ace:true},{player:'Tico',score:'0:0'}]},{key:'pending',week:1,game:2,home:'C',away:'A',result:'',picks:[]}],scoreData:{details:players.map(player=>({week:1,game:1,player,odds:'4 / 10'}))}};
+          const source=ctx.teamCollect(d);assert.equal(source.records.length,229);assert.equal(source.missing.length,0);assert(!source.records.some(m=>m.season==='23/24'));console.log('PASS historical deduplication and selected seasons');
+          const s=ctx.teamAnalytics(source.records);const a=s.rows.find(r=>r.team==='A'),b=s.rows.find(r=>r.team==='B');assert.equal(s.matchCount,229);assert.equal(s.validPicks,686);assert.equal(a.n,229);assert.equal(a.w,229);assert.equal(b.l,229);assert.equal(a.gf,457);assert.equal(a.ga,228);assert.equal(a.hda,457);assert.equal(a.exact,229);assert.equal(a.ace,229);assert.equal(a.oddsMax,4);assert.equal(a.csMax,10);assert.equal(a.oddsN,229);console.log('PASS WDL, goals, valid picks, exact/HDA, ace and payouts');
+          const home=ctx.teamAnalytics(source.records,'26/27','home');assert.equal(home.matchCount,1);assert.equal(home.rows.length,1);assert.equal(home.rows[0].team,'B');assert.equal(home.rows[0].l,1);assert.equal(home.rows[0].ga,1);assert.equal(ctx.teamAnalytics(source.records,'24/25','away').rows[0].n,114);console.log('PASS season and venue filtering');
+          const broken=ctx.teamCollect({...d,historyData:{seasons:[makeSeason('24/25')]},scoreData:{details:[]}});assert.equal(broken.records.length,115);assert(broken.missing.includes('25/26'));assert.equal(ctx.teamAnalytics(broken.records,'26/27').rows[0].oddsMean,null);assert.equal(ctx.teamSorted([{team:'B',n:1,hdaRate:null},{team:'A',n:1,hdaRate:0}], 'hdaRate')[0].team,'A');console.log('PASS missing data and null metrics');
+          assert(h.includes("const PROD_RC3_WRITE_RELEASE=false;"));assert(h.includes("if(action!=='miniLoad')throw Error('PROD_READ_ONLY')"));assert(h.includes("if(payload.action!=='miniLoad')throw Error('PROD_READ_ONLY')"));assert(h.includes('productionWrites:0'));assert(h.includes("['team','球隊分析','trophy']"));assert(h.includes("statsCategory==='team'"));assert.equal(JSON.parse(fs.readFileSync('epl-v21-dev/version.json')).version,'2.1.0');
+          const changed=cp.execFileSync('git',['diff','--name-only','06daf4dbda174afee34d69d085a5ef3b88edc30e','HEAD'],{encoding:'utf8'}).trim().split('\n');assert(changed.every(p=>p.startsWith('epl-v21-dev/')||p==='.github/workflows/qa-team-analytics.yml'));console.log('PASS DEV-only path and triple write guards');
+          JS
