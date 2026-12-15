@@ -1,0 +1,40 @@
+name: DEV team comparison QA
+on:
+  push:
+    branches: [qa/team-versus-v2.1.2]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          node <<'JS'
+          const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),cp=require('child_process');
+          const h=fs.readFileSync('epl-v21-dev/index.html','utf8'),base='3390104ef950f7ef7040b90c965a92d8dacb95ef';
+          for(const [,attrs,body] of h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)){const p='/tmp/check.'+(attrs.includes('module')?'mjs':'cjs');fs.writeFileSync(p,body);cp.execFileSync('node',['--check',p])}
+          console.log('PASS syntax');
+          const old=cp.execFileSync('git',['show',base+':epl-v21-dev/index.html'],{encoding:'utf8'});
+          const slice=(s,a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)));
+          for(const [a,b] of [['function teamCollect(','function teamAnalytics('],['function teamAnalytics(','function teamProfileCrest('],['function renderTeamProfile(','function teamCompareData(']]){if(a==='function renderTeamProfile(')assert.equal(slice(h,a,b).trim(),slice(old,a,'function renderTeamAnalytics(').trim());else assert.equal(slice(h,a,b),slice(old,a,b))}
+          console.log('PASS existing analytics and profile unchanged');
+          const players=['榮','Tico','Allen','聲','倫','指藍','狼','水'];const ctx={playerOrder:players};vm.createContext(ctx);
+          vm.runInContext(slice(h,'function teamAnalytics(','function teamProfileCrest('),ctx);
+          vm.runInContext(slice(h,'function teamCompareData(','function teamCompareOpenFixture('),ctx);
+          const p=(player,score)=>({player,score,ace:false});
+          const m=(season,week,home,away,result)=>({season,week,game:1,home,away,result,odds:[2,8],picks:[p('榮',result.split(':').map(Number)),p('Tico',[0,0])]});
+          const records=[m('24/25',1,'A','B','2:1'),m('25/26',2,'B','A','0:3'),m('26/27',3,'A','C','1:1'),m('26/27',4,'C','B','2:0'),m('26/27',5,'A','B','0:2')];
+          const q=ctx.teamCompareData(records,'A','B');assert.equal(q.pa.summary.n,4);assert.equal(q.pb.summary.n,4);assert.equal(q.pa.summary.w,2);assert.equal(q.pb.summary.w,1);assert.equal(q.h2h.length,3);assert.deepEqual(Array.from(q.wins),[2,0,1]);assert.equal(q.h2h[0].week,5);assert(q.pa.scoreRows.some(r=>r.score==='3:0'));assert.equal(q.pa.summary.valid,8);assert.equal(q.pa.summary.exact,4);console.log('PASS all-venue comparison, score orientation and historical H2H');
+          const v=ctx.teamCompareData(records,'A','B','all','homeAway');assert.equal(v.pa.summary.n,3);assert.equal(v.pb.summary.n,3);assert.equal(v.h2h.length,2);assert.deepEqual(Array.from(v.wins),[1,0,1]);const rev=ctx.teamCompareData(records,'B','A','all','homeAway');assert.equal(rev.h2h.length,1);assert.deepEqual(Array.from(rev.wins),[0,0,1]);assert.equal(ctx.teamCompareData(records,'A','B','26/27','homeAway').h2h.length,1);const empty=ctx.teamCompareData(records,'X','B','all','homeAway');assert.equal(empty.pa.summary,null);assert.equal(empty.h2h.length,0);console.log('PASS venue/season filters, swapped direction and empty states');
+          const clubs=ctx.teamCompareClubs({matches:[{key:'new',home:'X',away:'A'},{key:'',home:'Y',away:'Z'}]},records);assert(clubs.includes('X'));assert(!clubs.includes('Y'));assert.deepEqual(Array.from(ctx.teamComparePair(clubs,'A','B','a','B')),['B','A']);assert.deepEqual(Array.from(ctx.teamComparePair(clubs,'A','B','b','A')),['B','A']);assert.equal(new Set(ctx.teamComparePair(clubs,null,null)).size,2);console.log('PASS distinct clubs and upcoming team with no history');
+          const lines=h.split('\n'),state=lines.slice(lines.findIndex(l=>l.startsWith('const $=id=>')),lines.findIndex(l=>l.startsWith('const themeKey='))).join('\n'),clear=lines.find(l=>l.startsWith('function clear(){')),handler=lines.find(l=>l.startsWith('onAuthStateChanged(auth,user=>'));
+          const els=new Map(),messages=[],el=id=>{if(!els.has(id))els.set(id,{replaceChildren(){},querySelectorAll(){return []},click(){this.clicked=(this.clicked||0)+1}});return els.get(id)};
+          const authCtx={document:{getElementById:el},node(){return {}},resetCoachNav(){},resetHistoryNav(){},accountMenu:{},auth:{},message:(text,kind)=>messages.push({text,kind}),controlsSafe(){},showPage(){},onAuthStateChanged(a,cb){authCtx.callback=cb},window:{scrollY:123,scrollTo(){}},renderWeek(){},renderScores(){},requestAnimationFrame:f=>f()};
+          vm.createContext(authCtx);vm.runInContext('"use strict";\n'+state+'\n'+clear+'\ntry {\n'+handler+'\n} catch(e){throw e}',authCtx);el('endpoint').value='test';authCtx.callback({uid:'test'});assert.equal(el('load').clicked,1);assert(!messages.some(m=>m.kind==='bad'));
+          vm.runInContext(slice(h,'function teamCompareOpenFixture(','function teamCompareFixtureButton('),authCtx);vm.runInContext("snapshot={};selectedWeek=16;selectedFixture='16:1';teamCompareOpenFixture({key:'k',home:'A',away:'B'});",authCtx);assert.equal(vm.runInContext('teamCompareA',authCtx),'A');assert.equal(vm.runInContext('teamCompareB',authCtx),'B');assert.equal(vm.runInContext('teamCompareVenue',authCtx),'homeAway');assert.equal(vm.runInContext('teamCompareReturn.scroll',authCtx),123);vm.runInContext('teamCompareBack()',authCtx);assert.equal(vm.runInContext('selectedWeek',authCtx),16);assert.equal(vm.runInContext('teamCompareReturn',authCtx),null);authCtx.callback(null);assert.equal(vm.runInContext('teamCompareA',authCtx),null);assert(!messages.some(m=>m.kind==='bad'));console.log('PASS auth initialization and fixture return');
+          assert(h.includes("if(action!=='miniLoad')throw Error('PROD_READ_ONLY')"));assert(h.includes("if(payload.action!=='miniLoad')throw Error('PROD_READ_ONLY')"));assert(h.includes("const PROD_RC3_WRITE_RELEASE=false;"));assert.equal(JSON.parse(fs.readFileSync('epl-v21-dev/version.json')).version,'2.1.2');
+          const diff=cp.execFileSync('git',['diff','--name-only',base,'HEAD'],{encoding:'utf8'}).trim().split('\n');assert(diff.every(p=>['epl-v21-dev/index.html','epl-v21-dev/version.json','.github/workflows/qa-team-versus.yml'].includes(p)));console.log('PASS DEV isolation and write guards');
+          JS
