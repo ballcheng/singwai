@@ -1,0 +1,38 @@
+name: DEV crest wheel and drill-through QA
+on:
+  push:
+    branches: [qa/team-wheel-drill-v2.1.3]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          node <<'JS'
+          const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),cp=require('child_process');
+          const path='epl-v21-dev/index.html',base='8a9634e70ed96053a39ede52040060f382e7e2f2',h=fs.readFileSync(path,'utf8'),old=cp.execFileSync('git',['show',base+':'+path],{encoding:'utf8'});
+          for(const [,attrs,body] of h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)){const p='/tmp/check.'+(attrs.includes('module')?'mjs':'cjs');fs.writeFileSync(p,body);cp.execFileSync('node',['--check',p])}
+          console.log('PASS syntax');
+          const cut=(s,a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)));
+          for(const [a,b] of [['function teamCollect(','function teamAnalytics('],['function teamAnalytics(','function teamProfileCrest('],['function teamCompareData(','function teamCompareClubs('],['function teamCompareHighlight(','function teamCompareValue(']])assert.equal(cut(h,a,b),cut(old,a,b));
+          console.log('PASS original calculation and highlight logic unchanged');
+          const ctx={};vm.createContext(ctx);vm.runInContext(cut(h,'function teamWheelStep(','function teamWheelSelect('),ctx);const step=(...args)=>ctx.teamWheelStep(...args);
+          assert.equal(step(['A','B','C'],'A','B',1),'C');assert.equal(step(['A','B','C'],'C','B',1),'A');assert.equal(step(['A','B','C'],'A','B',-1),'C');assert.equal(step(['A','B'],'A','B',1),'A');
+          vm.runInContext(cut(h,'function teamComparePair(','function teamCompareFixtureEligible('),ctx);assert.deepEqual(Array.from(ctx.teamComparePair(['A','B','C'],'A','B','a','B')),['B','A']);console.log('PASS wheel wraps, skips opposite team and grid swap');
+          vm.runInContext(cut(h,'function teamDrillRecords(','function teamDrillButton('),ctx);const mk=(home,away,result,score)=>({home,away,result,picks:[{player:'P',score}]});const rows=[mk('A','B','2:1',[2,1]),mk('B','A','1:2',[1,1]),mk('A','C','4:5',null),mk('D','A','0:0',[0,0]),mk('A','E','6:0',[6,0])];
+          assert.equal(ctx.teamDrillRecords(rows,'A','score','2:1').length,2);assert.equal(ctx.teamDrillRecords(rows,'A','for',4).length,2);assert.equal(ctx.teamDrillRecords(rows,'A','against',4).length,1);assert.equal(ctx.teamDrillRecords(rows,'A','total',5).length,2);assert.equal(ctx.teamDrillRecords(rows,'A','player','P').length,4);assert.equal(ctx.teamDrillRecords(rows,'A','score','7:0').length,0);console.log('PASS drill exact scores, away orientation, bucket caps and player valid picks');
+          const lines=h.split('\n'),state=lines.slice(lines.findIndex(l=>l.startsWith('const $=id=>')),lines.findIndex(l=>l.startsWith('const themeKey='))).join('\n'),clear=lines.find(l=>l.startsWith('function clear(){')),handler=lines.find(l=>l.startsWith('onAuthStateChanged(auth,user=>'));
+          const els=new Map(),messages=[],el=id=>{if(!els.has(id))els.set(id,{replaceChildren(){},querySelectorAll(){return []},click(){this.clicked=(this.clicked||0)+1}});return els.get(id)};
+          const authCtx={document:{getElementById:el},node(){return {}},resetCoachNav(){},resetHistoryNav(){},accountMenu:{},auth:{},message:(text,kind)=>messages.push({text,kind}),controlsSafe(){},showPage(p){authCtx.lastPage=p},onAuthStateChanged(a,cb){authCtx.callback=cb},window:{scrollY:123,scrollTo(){}},renderWeek(){},renderScores(){},requestAnimationFrame:f=>f()};
+          vm.createContext(authCtx);vm.runInContext('"use strict";\n'+state+'\n'+clear+'\ntry {\n'+handler+'\n} catch(e){throw e}',authCtx);el('endpoint').value='test';authCtx.callback({uid:'test'});assert.equal(el('load').clicked,1);assert(!messages.some(m=>m.kind==='bad'));
+          vm.runInContext("let teamSeason='24/25',teamVenue='away';\n"+cut(h,'function teamProfileOpenFrom(','function teamProfileFixtureCrests('),authCtx);
+          vm.runInContext("snapshot={};teamView='compare';teamCompareA='A';teamCompareB='B';teamCompareSeason='25/26';teamCompareVenue='homeAway';teamProfileOpenFrom('A','compare','25/26','home');",authCtx);assert.equal(vm.runInContext('teamProfile',authCtx),'A');assert.equal(vm.runInContext('teamVenue',authCtx),'home');vm.runInContext('teamProfileBack()',authCtx);assert.equal(vm.runInContext('teamView',authCtx),'compare');assert.equal(vm.runInContext('teamCompareA',authCtx),'A');assert.equal(vm.runInContext('teamSeason',authCtx),'24/25');assert.equal(vm.runInContext('teamVenue',authCtx),'away');
+          vm.runInContext("selectedWeek=15;selectedFixture='15:2';teamProfileOpenFrom('B','fixture','all','away');",authCtx);assert.equal(authCtx.lastPage,'stats');vm.runInContext('teamProfileBack()',authCtx);assert.equal(authCtx.lastPage,'picks');assert.equal(vm.runInContext('selectedFixture',authCtx),'15:2');authCtx.callback(null);assert.equal(vm.runInContext('teamProfileOrigin',authCtx),null);assert(!messages.some(m=>m.kind==='bad'));console.log('PASS auth reset, compare and fixture return');
+          assert(h.includes("panel.append(teamProfileFixtureCrests(fixtureHero(m),m))"));assert(h.includes("teamCrestWheel(d,clubs,'a',teamCompareA,teamCompareB)"));assert(h.includes(".team-crest-wheel,.team-drill-link,.team-drill-bar"));assert(h.includes("team-wheel-grid-dialog"));assert(h.includes("team-wheel-track"));assert(h.includes("prefers-reduced-motion:reduce"));console.log('PASS wheel, grid, drill and gesture wiring');
+          assert(h.includes("if(action!=='miniLoad')throw Error('PROD_READ_ONLY')"));assert(h.includes("if(payload.action!=='miniLoad')throw Error('PROD_READ_ONLY')"));assert(h.includes("const PROD_RC3_WRITE_RELEASE=false;"));assert.equal(JSON.parse(fs.readFileSync('epl-v21-dev/version.json')).version,'2.1.3');
+          const diff=cp.execFileSync('git',['diff','--name-only',base,'HEAD'],{encoding:'utf8'}).trim().split('\n');assert(diff.every(p=>[path,'epl-v21-dev/version.json','.github/workflows/qa-team-wheel-drill.yml'].includes(p)));console.log('PASS DEV isolation and read-only guards');
+          JS
