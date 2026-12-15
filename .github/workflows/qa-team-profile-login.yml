@@ -1,0 +1,35 @@
+name: DEV login reset scope QA
+on:
+  push:
+    branches: [qa/team-profile-login-fix-v2.1.1.1]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          node <<'JS'
+          const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),cp=require('child_process');
+          const path='epl-v21-dev/index.html',base='ebf4ba6e56aa19c9907b70314d686d96e23e0428',h=fs.readFileSync(path,'utf8'),old=cp.execFileSync('git',['show',base+':'+path],{encoding:'utf8'});
+          for(const [,attrs,body] of h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)){const p='/tmp/check.'+(attrs.includes('module')?'mjs':'cjs');fs.writeFileSync(p,body);cp.execFileSync('node',['--check',p])}
+          console.log('PASS syntax');
+          function harness(html){
+            const lines=html.split('\n'),start=lines.findIndex(l=>l.startsWith('const $=id=>')),end=lines.findIndex(l=>l.startsWith('const themeKey=')),state=lines.slice(start,end).join('\n');
+            const clear=lines.find(l=>l.startsWith('function clear(){')),inner=lines.find(l=>l.startsWith('let teamSeason=')),handler=lines.find(l=>l.startsWith('onAuthStateChanged(auth,user=>'));
+            assert(state&&clear&&inner&&handler);
+            const els=new Map(),messages=[],el=id=>{if(!els.has(id))els.set(id,{replaceChildren(){},querySelectorAll(){return []},click(){this.clicked=(this.clicked||0)+1}});return els.get(id)};
+            const ctx={document:{getElementById:el},node(){return {}},resetCoachNav(){},resetHistoryNav(){},accountMenu:{},auth:{},message:(text,kind)=>messages.push({text,kind}),controlsSafe(){},showPage(){},onAuthStateChanged(a,cb){ctx.callback=cb},messages};
+            vm.createContext(ctx);
+            vm.runInContext('"use strict";\n'+state+'\n'+clear+'\ntry {\n'+inner+'\n'+handler+'\n} catch(e){throw e}',ctx);
+            el('endpoint').value='test';return {ctx,el,messages};
+          }
+          const prior=harness(old);prior.ctx.callback({uid:'test'});assert(prior.messages.some(x=>x.text.includes('ReferenceError')));console.log('PASS reproduced V2.1.1 auth initialization ReferenceError');
+          const fixed=harness(h);fixed.ctx.callback({uid:'test'});assert(!fixed.messages.some(x=>x.kind==='bad'));assert.equal(fixed.el('load').clicked,1);assert.equal(fixed.el('player').textContent,'驗證中…');console.log('PASS signed-in startup invokes data load');
+          vm.runInContext("teamProfile='A';teamProfileLimit=25;teamProfileReturnScroll=50;",fixed.ctx);fixed.ctx.callback(null);assert.equal(vm.runInContext('teamProfile',fixed.ctx),null);assert.equal(vm.runInContext('teamProfileLimit',fixed.ctx),5);assert.equal(vm.runInContext('teamProfileReturnScroll',fixed.ctx),0);assert.equal(fixed.el('player').textContent,'未驗證');assert(!fixed.messages.some(x=>x.kind==='bad'));fixed.ctx.callback({uid:'test'});assert.equal(fixed.el('load').clicked,2);console.log('PASS sign-out reset and subsequent sign-in');
+          assert(h.includes("const PROD_RC3_WRITE_RELEASE=false;"));assert(h.includes("if(action!=='miniLoad')throw Error('PROD_READ_ONLY')"));assert(h.includes("if(payload.action!=='miniLoad')throw Error('PROD_READ_ONLY')"));assert.equal(JSON.parse(fs.readFileSync('epl-v21-dev/version.json')).version,'2.1.1.1');
+          const diff=cp.execFileSync('git',['diff','--name-only',base,'HEAD'],{encoding:'utf8'}).trim().split('\n');assert(diff.every(p=>[path,'epl-v21-dev/version.json','.github/workflows/qa-team-profile-login.yml'].includes(p)));console.log('PASS DEV-only scope and read-only guards');
+          JS
