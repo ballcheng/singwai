@@ -4596,22 +4596,22 @@ function teamWheelPose(distance,spacing){
 function teamCrestWheel(d,clubs,side,team,other){
  const col=node('div',undefined,'team-compare-club team-crest-wheel'),wheel=node('div',undefined,'team-wheel-track team-wheel-flow');
  wheel.setAttribute('role','group');wheel.setAttribute('aria-label',(side==='a'?'左隊':'右隊')+'會徽滑輪');col.dataset.side=side;
- const available=clubs.filter(t=>t!==other),count=available.length,index=Math.max(0,available.indexOf(team)),wrap=n=>available[((index+n)%count+count)%count];
+ const available=clubs.filter(t=>t!==other),count=available.length,maxStep=Math.min(2,Math.max(0,count-1)),index=Math.max(0,available.indexOf(team)),wrap=n=>count?available[((index+n)%count+count)%count]:team;
  const reduce=()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches===true,active=()=>wheel.isConnected&&snapshot&&page==='stats'&&statsCategory==='team'&&teamView==='compare'&&(side==='a'?teamCompareA:teamCompareB)===team&&(side==='a'?teamCompareB:teamCompareA)===other;
  const label=teamDrillButton(team+' ▾',b=>{if(!settling&&!drag)teamWheelGrid(d,clubs,side,team,b)},'team-wheel-choose');label.setAttribute('aria-label','快速選擇'+(side==='a'?'左隊':'右隊')+'，目前'+team);
  const stage=node('div',undefined,'team-wheel-stage'),ring=[];wheel.append(stage);
- let position=0,drag=null,settling=false,raf=0,suppressUntil=0,spacing=46;
+ let position=0,drag=null,settling=false,suppressUntil=0,spacing=46;
  function measure(){spacing=Math.max(29,Math.min(65,(wheel.clientWidth||154)*.30))}
  function paint(p){
   position=p;for(const {offset,b} of ring){const pose=teamWheelPose(offset-p,spacing);b.style.transform='translate3d(calc(-50% + '+pose.x.toFixed(2)+'px),-50%,0) rotateY('+pose.angle.toFixed(2)+'deg) scale('+pose.scale.toFixed(3)+')';b.style.opacity=String(pose.opacity);b.style.zIndex=String(pose.z)}
  }
  function restoreFocus(){document.querySelector('.team-crest-wheel[data-side="'+side+'"] .team-wheel-current')?.focus({preventScroll:true})}
  function settle(target,keyboard=false){
-  if(settling||!active())return;target=count<2?0:Math.max(-2,Math.min(2,target));settling=true;wheel.classList.add('team-wheel-moving');measure();const from=position,start=performance.now(),duration=reduce()?0:Math.min(420,Math.max(180,220+Math.abs(target-from)*85));
+  if(settling||!active())return;target=Math.max(-maxStep,Math.min(maxStep,target));settling=true;wheel.classList.add('team-wheel-moving');measure();const from=position,start=performance.now(),duration=reduce()?0:Math.min(420,Math.max(180,220+Math.abs(target-from)*85));
   function finish(){paint(target);settling=false;wheel.classList.remove('team-wheel-moving');if(!active())return;if(target!==0&&wrap(target)!==team){teamWheelSelect(clubs,side,wrap(target));if(keyboard)restoreFocus()}else{paint(0);if(keyboard)restoreFocus()}}
   if(!duration){finish();return}
-  function frame(now){if(!active()){settling=false;wheel.classList.remove('team-wheel-moving');return}const t=Math.max(0,Math.min(1,(now-start)/duration));paint(from+(target-from)*(1-Math.pow(1-t,3)));if(t<1)raf=requestAnimationFrame(frame);else finish()}
-  raf=requestAnimationFrame(frame)
+  function frame(now){if(!active()){settling=false;wheel.classList.remove('team-wheel-moving');return}const t=Math.max(0,Math.min(1,(now-start)/duration));paint(from+(target-from)*(1-Math.pow(1-t,3)));if(t<1)requestAnimationFrame(frame);else finish()}
+  requestAnimationFrame(frame)
  }
  for(let offset=-4;offset<=4;offset++){
   if(count<2&&offset!==0)continue;const t=wrap(offset)||team,b=node('button',undefined,'team-wheel-crest team-wheel-flow-item'+(offset===0?' team-wheel-current':' team-wheel-neighbor'));b.type='button';
@@ -4624,7 +4624,7 @@ function teamCrestWheel(d,clubs,side,team,other){
  wheel.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
   if(!drag.horizontal){if(Math.abs(dy)>8&&Math.abs(dy)>Math.abs(dx)*1.15){drag=null;return}if(Math.abs(dx)<7||Math.abs(dx)<Math.abs(dy)*1.25)return;drag.horizontal=true;wheel.classList.add('team-wheel-moving');try{wheel.setPointerCapture(e.pointerId)}catch{}}
   if(e.cancelable)e.preventDefault();const now=performance.now(),dt=now-drag.lastT;if(dt>0){const v=-(e.clientX-drag.lastX)/spacing/dt;drag.velocity=.35*drag.velocity+.65*v;drag.lastX=e.clientX;drag.lastT=now}
-  const p=Math.max(-2.15,Math.min(2.15,-dx/spacing));paint(p)
+  const p=Math.max(-maxStep-.15,Math.min(maxStep+.15,-dx/spacing));paint(p)
  });
  function endDrag(e,cancelled=false){if(!drag||e.pointerId!==drag.id)return;const old=drag;drag=null;if(!old.horizontal)return;suppressUntil=performance.now()+400;if(e.cancelable)e.preventDefault();const v=performance.now()-old.lastT>90?0:old.velocity;const target=cancelled?0:teamWheelOffsetTarget(position,v);settle(target)}
  wheel.addEventListener('pointerup',e=>endDrag(e));wheel.addEventListener('pointercancel',e=>endDrag(e,true));wheel.addEventListener('lostpointercapture',e=>endDrag(e,true));wheel.addEventListener('pointerleave',e=>{if(drag&&!drag.horizontal&&e.pointerType==='mouse')drag=null});
