@@ -1,0 +1,32 @@
+name: Team profile QA
+on:
+  push:
+    branches: [qa/team-profile-v2.1.1]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          node <<'JS'
+          const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),cp=require('child_process');
+          const h=fs.readFileSync('epl-v21-dev/index.html','utf8');
+          for(const [,attrs,body] of h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)){const p='/tmp/check.'+(attrs.includes('module')?'mjs':'cjs');fs.writeFileSync(p,body);cp.execFileSync('node',['--check',p])}
+          console.log('PASS syntax');
+          const players=['榮','Tico','Allen','聲','倫','指藍','狼','水'];
+          const ctx={playerOrder:players};vm.createContext(ctx);
+          vm.runInContext(h.slice(h.indexOf('function teamAnalytics('),h.indexOf('function teamProfileCrest(')),ctx);
+          const p=(player,score,ace=false)=>({player,score,ace});
+          const m=(season,week,game,home,away,result,odds,picks)=>({season,week,game,home,away,result,odds,picks});
+          const records=[m('24/25',1,1,'A','B','2:1',[2,8],[p('榮',[2,1],true),p('Tico',[1,0]),p('Allen',null,true)]),m('25/26',3,2,'B','A','0:3',[4,12],[p('榮',[0,3]),p('Tico',[1,1],true)]),m('26/27',2,3,'A','C','1:1',null,[p('榮',[0,0]),p('Allen',[1,1],true)]),m('26/27',3,1,'D','A','5:0',[3,50],[p('榮',[0,1]),p('Tico',[4,0])]),m('26/27',3,2,'B','C','1:0',[2,4],[])];
+          const d=ctx.teamProfileData(records,'A');assert.equal(d.summary.n,4);assert.equal(d.summary.w,2);assert.equal(d.summary.d,1);assert.equal(d.summary.l,1);assert.equal(d.summary.gf,6);assert.equal(d.summary.ga,7);assert.equal(d.summary.hda,6);assert.equal(d.summary.exact,3);assert.equal(d.summary.valid,8);assert.equal(d.summary.ace,3);assert.equal(d.summary.oddsMean,3);assert.equal(d.summary.csMax,50);assert.equal(d.summary.oddsN,3);console.log('PASS WDL, goals, odds and hit totals');
+          assert.equal(d.scoreRows.find(x=>x.score==='3:0').n,1);assert(d.scoreRows.some(x=>x.score==='0:5'));assert.equal(d.goals[5],1);assert.equal(d.againstGoals[4],1);assert.equal(d.forGoals[0],1);assert.equal(d.goals.reduce((a,b)=>a+b),4);console.log('PASS team-perspective score and goal distributions');
+          const a=ctx.teamProfileData(records,'A','all','away');assert.equal(a.summary.n,2);assert.equal(a.summary.gf,3);assert.equal(a.summary.ga,5);assert.equal(a.splits[0].row.n,2);assert.equal(a.splits[1].row.n,2);assert.equal(ctx.teamProfileData(records,'A','25/26','home').summary,null);assert.equal(ctx.teamProfileData(records,'A','25/26','away').summary.n,1);assert.equal(ctx.teamProfileData(records,'X').summary,null);console.log('PASS venue, season, empty states');
+          const player=d.playerRows.find(x=>x.player==='榮');assert.equal(player.n,4);assert.equal(player.exact,2);assert.equal(player.hda,3);assert.equal(player.ace,1);assert.equal(d.playerRows.find(x=>x.player==='Allen').n,1);assert.equal(d.playerRows.find(x=>x.player==='Allen').ace,1);assert.equal(d.playerRows.find(x=>x.player==='水').exactRate,null);assert.equal(d.fixtures[0].season,'26/27');assert.equal(d.fixtures[0].week,3);assert.equal(d.fixtures.length,4);console.log('PASS player/ace denominators and chronological history');
+          assert(h.includes("teamProfile=r.team;teamProfileLimit=5"));assert(h.includes("teamProfile=null;teamProfileLimit=5;renderScores();window.scrollTo"));assert(h.includes("teamProfileMatchDialog(d,m,b)"));assert(h.includes("if(action!=='miniLoad')throw Error('PROD_READ_ONLY')"));assert(h.includes("if(payload.action!=='miniLoad')throw Error('PROD_READ_ONLY')"));assert(h.includes("const PROD_RC3_WRITE_RELEASE=false;"));assert.equal(JSON.parse(fs.readFileSync('epl-v21-dev/version.json')).version,'2.1.1');
+          const diff=cp.execFileSync('git',['diff','--name-only','0de49db3562a28e369676bd411aa81b27876233d','HEAD'],{encoding:'utf8'}).trim().split('\n');assert(diff.every(p=>['epl-v21-dev/index.html','epl-v21-dev/version.json','.github/workflows/qa-team-profile.yml'].includes(p)));console.log('PASS navigation wiring, version, DEV isolation and write guards');
+          JS
