@@ -60,7 +60,7 @@ jobs:
           gridCtx.teamWheelGrid({},clubs,'a','A',{isConnected:true,focus(){focusCount++}},t=>{assert.equal(dlg.open,false);selected.push(t)});dlg.children[1].children[2].emit('click');assert.deepEqual(selected,['C']);assert.equal(focusCount,1);
           gridCtx.teamWheelGrid({},clubs,'a','A',null,t=>selected.push(t));dlg.children[1].children[0].emit('click');assert.deepEqual(selected,['C']);console.log('PASS actual grid routes selection to animation only after closing and ignores current team');
 
-          assert.equal(cut(h,'function teamWheelGrid(','function renderTeamProfile('),cut(old,'function teamWheelGrid(','function renderTeamProfile(')));
+          assert.equal(cut(h,'function teamWheelGrid(','function renderTeamProfile('),cut(old,'function teamWheelGrid(','function renderTeamProfile('));
           console.log('PASS wheel animation and gesture implementation unchanged');
           // Use the actual stylesheet in headless Chrome to verify scrolling and hit testing.
           const browser=['google-chrome','google-chrome-stable','chromium'].find(b=>{try{cp.execFileSync(b,['--version'],{stdio:'ignore'});return true}catch{return false}});
