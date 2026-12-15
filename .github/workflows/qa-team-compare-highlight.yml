@@ -1,0 +1,34 @@
+name: DEV comparison highlights QA
+on:
+  push:
+    branches: [qa/team-compare-highlight-v2.1.2.1]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          node <<'JS'
+          const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),cp=require('child_process');
+          const path='epl-v21-dev/index.html',base='b43ae4f4dc3c92a28788abc01d2027c272bee18f',h=fs.readFileSync(path,'utf8'),old=cp.execFileSync('git',['show',base+':'+path],{encoding:'utf8'});
+          for(const [,attrs,body] of h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)){const p='/tmp/check.'+(attrs.includes('module')?'mjs':'cjs');fs.writeFileSync(p,body);cp.execFileSync('node',['--check',p])}
+          console.log('PASS syntax');
+          const cut=(s,a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)));
+          for(const [a,b] of [['function teamCollect(','function teamAnalytics('],['function teamAnalytics(','function teamProfileCrest('],['function teamCompareData(','function teamCompareClubs(']])assert.equal(cut(h,a,b),cut(old,a,b));
+          console.log('PASS underlying stats unchanged');
+          const ctx={};vm.createContext(ctx);vm.runInContext(cut(h,'function teamCompareHighlight(','function teamCompareValue('),ctx);const mark=(...args)=>Array.from(ctx.teamCompareHighlight(...args));
+          assert.deepEqual(mark(60,40,'high',1),['edge',null]);assert.deepEqual(mark(60,40,'low',1),[null,'edge']);assert.deepEqual(mark(1.21,1.51,'low'),['edge',null]);assert.deepEqual(mark(10,20,'hda'),[null,'hda']);assert.deepEqual(mark(7,3,'exact'),['exact',null]);assert.deepEqual(mark(3,10,'neutral'),[null,'neutral']);assert.deepEqual(mark(0,1,'high'),[null,'edge']);assert.deepEqual(mark(0,0,'high'),[null,null]);assert.deepEqual(mark(1.231,1.234,'high'),[null,null]);assert.deepEqual(mark(42.11,42.14,'hda',1),[null,null]);assert.deepEqual(mark(null,2,'high'),[null,null]);assert.deepEqual(mark(2,undefined,'high'),[null,null]);assert.deepEqual(mark(NaN,2,'high'),[null,null]);assert.deepEqual(mark(10,20),[null,null]);console.log('PASS higher/lower, hit types, neutral, rounded ties and missing data');
+          vm.runInContext(cut(h,'function teamCompareFixtureEligible(','function teamCompareOpenFixture('),ctx);for(const result of [undefined,'','2:1','0:0'])assert(ctx.teamCompareFixtureEligible({key:'x',home:'A',away:'B',result}));for(const m of [null,{}, {key:'x',home:'A',away:'A'},{key:'x',home:' ',away:'B'},{home:'A',away:'B'}])assert(!ctx.teamCompareFixtureEligible(m));console.log('PASS all selected fixture statuses and invalid exclusions');
+          const lines=h.split('\n'),state=lines.slice(lines.findIndex(l=>l.startsWith('const $=id=>')),lines.findIndex(l=>l.startsWith('const themeKey='))).join('\n'),clear=lines.find(l=>l.startsWith('function clear(){')),handler=lines.find(l=>l.startsWith('onAuthStateChanged(auth,user=>'));
+          const els=new Map(),messages=[],el=id=>{if(!els.has(id))els.set(id,{replaceChildren(){},querySelectorAll(){return []},click(){this.clicked=(this.clicked||0)+1}});return els.get(id)};
+          const authCtx={document:{getElementById:el},node(){return {}},resetCoachNav(){},resetHistoryNav(){},accountMenu:{},auth:{},message:(text,kind)=>messages.push({text,kind}),controlsSafe(){},showPage(){},onAuthStateChanged(a,cb){authCtx.callback=cb},window:{scrollY:123,scrollTo(){}},renderWeek(){},renderScores(){},requestAnimationFrame:f=>f()};
+          vm.createContext(authCtx);vm.runInContext('"use strict";\n'+state+'\n'+clear+'\ntry {\n'+handler+'\n} catch(e){throw e}',authCtx);el('endpoint').value='test';authCtx.callback({uid:'test'});assert.equal(el('load').clicked,1);assert(!messages.some(m=>m.kind==='bad'));
+          vm.runInContext(cut(h,'function teamCompareFixtureEligible(','function teamCompareFixtureButton('),authCtx);for(const result of ['2:1','']){vm.runInContext("snapshot={};selectedWeek=15;selectedFixture='15:2';teamCompareOpenFixture({key:'k',home:'A',away:'B',result:"+JSON.stringify(result)+"});",authCtx);assert.equal(vm.runInContext('teamCompareA',authCtx),'A');assert.equal(vm.runInContext('teamCompareVenue',authCtx),'homeAway');assert.equal(vm.runInContext('teamCompareReturn.completed',authCtx),!!result);vm.runInContext('teamCompareBack()',authCtx);assert.equal(vm.runInContext('selectedWeek',authCtx),15);assert.equal(vm.runInContext('selectedFixture',authCtx),'15:2');assert.equal(vm.runInContext('teamCompareReturn',authCtx),null)}authCtx.callback(null);assert(!messages.some(m=>m.kind==='bad'));console.log('PASS completed/upcoming entry and return, auth regression');
+          assert(h.includes('if(teamCompareReturn?.completed)'));assert(h.includes('if(!teamCompareFixtureEligible(m))return null;'));for(const c of ['edge','hda','exact','neutral'])assert(h.includes('.compare-'+c));assert(h.includes('var(--home-bg)'));assert(h.includes('var(--exact-ink)'));assert(h.includes('var(--hda-ink)'));assert(h.includes('var(--chart8)'));console.log('PASS theme colors and post-match caveat wired');
+          assert(h.includes("if(action!=='miniLoad')throw Error('PROD_READ_ONLY')"));assert(h.includes("if(payload.action!=='miniLoad')throw Error('PROD_READ_ONLY')"));assert(h.includes("const PROD_RC3_WRITE_RELEASE=false;"));assert.equal(JSON.parse(fs.readFileSync('epl-v21-dev/version.json')).version,'2.1.2.1');
+          const diff=cp.execFileSync('git',['diff','--name-only',base,'HEAD'],{encoding:'utf8'}).trim().split('\n');assert(diff.every(p=>[path,'epl-v21-dev/version.json','.github/workflows/qa-team-compare-highlight.yml'].includes(p)));console.log('PASS DEV isolation and write guards');
+          JS
