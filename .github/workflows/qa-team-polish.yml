@@ -1,0 +1,29 @@
+name: DEV team UI polish QA
+on:
+  push:
+    branches: [qa/team-polish-v2.1.1.2]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          node <<'JS'
+          const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),cp=require('child_process');
+          const path='epl-v21-dev/index.html',base='2f83c88e0d801c55b2a99cbd59f5384aa9a85b5b',h=fs.readFileSync(path,'utf8'),old=cp.execFileSync('git',['show',base+':'+path],{encoding:'utf8'});
+          for(const [,attrs,body] of h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)){const p='/tmp/check.'+(attrs.includes('module')?'mjs':'cjs');fs.writeFileSync(p,body);cp.execFileSync('node',['--check',p])}
+          console.log('PASS JS syntax');
+          const slice=(s,a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)));
+          assert.equal(slice(h,'function teamCollect(','function teamProfileCrest('),slice(old,'function teamCollect(','function teamProfileCrest('));console.log('PASS entire collection and calculation engine unchanged');
+          const filters=[],controls=[];
+          const ctx={statsCategory:'team',statsHelpNotes:[],renderStatsContent(){ctx.statsHelpNotes.push('help')},$:id=>{assert.equal(id,'statsControls');return {querySelector:()=>({append:b=>filters.push(b)}),append:b=>controls.push(b)}},uxInfoButton:(title,notes)=>({title,notes}),syncStickyHeaders(){},scheduleScoreFit(){}};
+          vm.createContext(ctx);vm.runInContext(slice(h,'function renderStatsPage(){','function stickyBudget('),ctx);ctx.renderStatsPage();assert.equal(filters.length,1);assert.equal(controls.length,0);ctx.statsCategory='match';ctx.matchStatsTab='hda';ctx.renderStatsPage();assert.equal(controls.length,1);console.log('PASS team help aligned; match control unchanged');
+          assert(h.includes("$('statsControls').append(filter)"));assert(h.includes("$('statsControls').prepend(header)"));assert(h.includes('Math.max(...p.forGoals,...p.againstGoals,...p.goals,1)'));assert(h.includes('team-analytics-arrow'));assert(h.includes('team-profile-best'));assert(h.includes('section.team-profile-section{border:1px solid var(--line);border-radius:12px;padding:10px'));console.log('PASS shared toolbar and UI wiring');
+          const state=(s)=>slice(s,'const $=id=>','const themeKey=');assert.equal(state(h),state(old));assert.equal(slice(h,'function clear(){','const PWA_BUILD=').replaceAll('2.1.1.2','2.1.1.1'),slice(old,'function clear(){','const PWA_BUILD='));assert.equal(h.split('\n').find(l=>l.startsWith('onAuthStateChanged(auth,user=>')),old.split('\n').find(l=>l.startsWith('onAuthStateChanged(auth,user=>')));console.log('PASS auth reset hotfix retained');
+          assert(h.includes("const PROD_RC3_WRITE_RELEASE=false;"));assert(h.includes("if(action!=='miniLoad')throw Error('PROD_READ_ONLY')"));assert(h.includes("if(payload.action!=='miniLoad')throw Error('PROD_READ_ONLY')"));assert.equal(JSON.parse(fs.readFileSync('epl-v21-dev/version.json')).version,'2.1.1.2');
+          const diff=cp.execFileSync('git',['diff','--name-only',base,'HEAD'],{encoding:'utf8'}).trim().split('\n');assert(diff.every(p=>[path,'epl-v21-dev/version.json','.github/workflows/qa-team-polish.yml'].includes(p)));console.log('PASS DEV-only and read-only isolation');
+          JS
