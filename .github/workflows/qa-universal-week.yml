@@ -1,0 +1,49 @@
+name: DEV universal week picker QA
+on:
+  push:
+    branches: [qa/universal-week-v2.1.5]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          node <<'JS'
+          const fs=require('fs'),cp=require('child_process'),assert=require('assert/strict'),vm=require('vm');
+          const path='epl-v21-dev/index.html',base='96edc807e5fc28f2e42c54fc7e5e6cc29379c9b4',h=fs.readFileSync(path,'utf8'),old=cp.execFileSync('git',['show',base+':'+path],{encoding:'utf8'});
+          for(const [,attrs,body] of h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)){const p='/tmp/check.'+(attrs.includes('module')?'mjs':'cjs');fs.writeFileSync(p,body);cp.execFileSync('node',['--check',p])}console.log('PASS syntax');
+          const cut=(s,a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)));
+          for(const [a,b] of [['function syncSmartWeek(','function render('],['function renderWeekAceReminder(','function openWeekAceReminder('],['function goWeek(','goCurrentWeek='],['function teamWheelGrid(','function renderTeamProfile('],['function playerQuickSelector(','function statsCompareControl('],['function stepScoreDrill(','function scoreDrillStepper(']])assert.equal(cut(h,a,b),cut(old,a,b),a);
+          console.log('PASS smart week, ace summary, original navigation and existing selectors unchanged');
+          let now=0,frames=[],commits=[],dialog=null,reduce=false;
+          class E{constructor(t,x,c){this.tag=t;this.textContent=x;this.className=c;this.children=[];this.listeners={};this.style={};this.dataset={};this.attrs={};this.isConnected=true;this.clientWidth=150;this.classList={add(){},remove(){}}}append(...x){this.children.push(...x)}setAttribute(k,v){this.attrs[k]=v}addEventListener(k,f){(this.listeners[k]??=[]).push(f)}emit(k,p={}){const e={cancelable:true,preventDefault(){this.prevented=true},stopImmediatePropagation(){},...p};for(const f of this.listeners[k]||[])f(e);return e}focus(){}close(){this.open=false;this.emit('close')}showModal(){this.open=true}remove(){this.isConnected=false}}
+          const ctx={node:(...x)=>new E(...x),busy:false,saving:false,pending:null,needsReload:false,appWeek:15,window:{matchMedia:()=>({matches:reduce})},performance:{now:()=>now},requestAnimationFrame:f=>frames.push(f),document:{querySelector:()=>null,body:{append(d){dialog=d}}}};
+          vm.createContext(ctx);const source=cut(h,'function weekPickerValues(','function renderFixtureWeekPicker(');vm.runInContext(source,ctx);
+          assert.deepEqual(Array.from(ctx.weekPickerValues([15,2,2,0,39,3.1],true)),['all',2,15]);assert.equal(ctx.weekPickerAll().length,38);assert.equal(ctx.weekPickerIndex([1,2],0,-1),0);assert.equal(ctx.weekPickerIndex([1,2],1,1),1);console.log('PASS valid and sparse week lists, all option, non-wrapping bounds');
+          function tick(ms=16){now+=ms;const q=frames;frames=[];q.forEach(f=>f(now))}function finish(){for(let i=0;i<90&&frames.length;i++)tick();assert.equal(frames.length,0)}
+          function setup(values=Array.from({length:38},(_,i)=>i+1),v=15,active=()=>true){frames=[];commits=[];const r=ctx.weekPicker('賽週',values,v,(...x)=>commits.push(x),active);tick();return r}
+          let r=setup(),track=r.children[1];r.children[2].emit('click');assert.equal(commits.length,0);tick(100);assert.equal(commits.length,0);finish();assert.deepEqual(commits,[[16,1]]);
+          r=setup(undefined,1);assert(r.children[0].disabled);r.children[0].emit('click');finish();assert.equal(commits.length,0);r=setup(undefined,38);assert(r.children[2].disabled);r.children[2].emit('click');finish();assert.equal(commits.length,0);
+          r=setup([2,5,15],5);r.children[0].emit('click');finish();assert.deepEqual(commits,[[2,-1]]);
+          r=setup(['all',3,8],'all');r.children[2].emit('click');finish();assert.deepEqual(commits,[[3,1]]);console.log('PASS arrows, sparse navigation, all option and one deferred change');
+          const t=(x,y=100)=>({identifier:1,clientX:x,clientY:y});r=setup();track=r.children[1];const before=track.children[14].style.transform;track.emit('touchstart',{touches:[t(120)]});track.emit('touchmove',{touches:[t(80)]});assert.notEqual(track.children[14].style.transform,before);assert.equal(commits.length,0);track.emit('touchend');finish();assert.deepEqual(commits,[[16,1]]);
+          r=setup();track=r.children[1];track.emit('touchstart',{touches:[t(100)]});const vertical=track.emit('touchmove',{touches:[t(97,160)]});assert(!vertical.prevented);track.emit('touchend');finish();assert.equal(commits.length,0);
+          r=setup();track=r.children[1];track.emit('touchstart',{touches:[t(120)]});track.emit('touchmove',{touches:[t(80)]});track.emit('touchcancel');finish();assert.equal(commits.length,0);
+          console.log('PASS touch-follow, vertical scrolling and cancellation');
+          r=setup();r.children[1].children[14].emit('click');assert(dialog.open);assert.equal(dialog.children[1].children.length,38);dialog.children[1].children[37].emit('click');assert(!dialog.open);tick(250);assert.equal(commits.length,0);finish();assert.deepEqual(commits,[[38,1]]);
+          r=setup([2,5,15],5);r.children[1].children[1].emit('click');assert.equal(dialog.children[1].children.length,3);dialog.children[1].children[1].emit('click');finish();assert.equal(commits.length,0);
+          r=setup();r.children[1].children[14].emit('click');dialog.children[1].children[0].emit('click');r.isConnected=false;finish();assert.equal(commits.length,0);
+          reduce=true;r=setup();r.children[2].emit('click');assert.deepEqual(commits,[[16,1]]);reduce=false;console.log('PASS quick grid, long animation, same week, stale cancellation and reduced motion');
+          for(const x of ["weekPicker('賽事賽週'","weekPicker('地圖賽週'","weekPicker('C傅賽週'","weekPicker('得分賽週'","weekPicker('私片賽週'","if(fixtureMode==='week')renderFixtureWeekPicker()","$('currentWeek').addEventListener('click',()=>goCurrentWeek())","$('weekAceReminder').addEventListener('click',openWeekAceReminder)"])assert(h.includes(x),x);
+          assert(h.includes("scoreDrillStepper(matchSelect)"));assert(h.includes("if(scoreView==='match'&&!slots.some(m=>m.game===scoreGame))scoreGame=slots[0]?.game||1"));console.log('PASS integration anchors, current week shortcut, crown and match stepper');
+          const css=[...h.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map(m=>m[1]).join('\n');
+          const browser=['google-chrome','google-chrome-stable','chromium'].find(b=>{try{cp.execFileSync(b,['--version'],{stdio:'ignore'});return true}catch{return false}});assert(browser);
+          const script='const node=(t,x,c)=>{const e=document.createElement(t);if(x!==undefined)e.textContent=x;if(c)e.className=c;return e};let busy=false,saving=false,pending=null,needsReload=false,appWeek=15;'+source+';const host=document.getElementById("weekPickerHost"),r=weekPicker("賽週",weekPickerAll(),15,()=>{});host.append(r);let out=[];for(const width of [320,360,390,768]){document.querySelector("main").style.width=width+"px";for(const theme of ["light","dark"]){document.documentElement.dataset.theme=theme;const p=r.getBoundingClientRect(),s=document.getElementById("weekAceReminder").getBoundingClientRect(),c=document.getElementById("currentWeek").getBoundingClientRect(),b=r.querySelector(".week-picker-current").getBoundingClientRect(),t=r.querySelector(".week-picker-track").getBoundingClientRect();out.push({width,theme,separate:p.right<=s.left+1&&s.right<=c.left+1,contained:b.left>=t.left-1&&b.right<=t.right+1,track:t.width,height:p.height});}}document.getElementById("result").textContent=JSON.stringify(out);';
+          const html='<!doctype html><html><head><meta charset="utf-8"><style>'+css+'\nbody{margin:0;padding:0}main{box-sizing:border-box;max-width:none!important;padding:10px!important;margin:0!important}.week-controls{display:flex}</style></head><body><main><div id="weekTools"><div class="row week-controls"><div class="week-select-shell" id="weekSelectShell"><div id="weekPickerHost"></div><button id="weekAceReminder">♕ 2</button></div><button id="currentWeek">本週</button></div></div></main><pre id="result">PENDING</pre><script>'+script+'</script></body></html>';
+          fs.writeFileSync('/tmp/week-picker.html',html);const dump=cp.execFileSync(browser,['--headless','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--window-size=900,900','--virtual-time-budget=2500','--dump-dom','file:///tmp/week-picker.html'],{encoding:'utf8',stdio:['ignore','pipe','ignore']});const m=dump.match(/<pre id="result">([^<]+)<\/pre>/);assert(m&&m[1]!=='PENDING');const a=JSON.parse(m[1]);console.log(JSON.stringify(a));for(const x of a){assert(x.separate&&x.contained&&x.track>=65&&x.height<=45,JSON.stringify(x))}console.log('PASS narrow layout and crown/current shortcut separation in both themes');
+          assert(h.includes("if(action!=='miniLoad')throw Error('PROD_READ_ONLY')"));assert(h.includes("const PROD_RC3_WRITE_RELEASE=false;"));assert.equal(JSON.parse(fs.readFileSync('epl-v21-dev/version.json')).version,'2.1.5');const diff=cp.execFileSync('git',['diff','--name-only',base,'HEAD'],{encoding:'utf8'}).trim().split('\n');assert(diff.every(p=>[path,'epl-v21-dev/version.json','.github/workflows/qa-universal-week.yml'].includes(p)));console.log('PASS DEV isolation and write guards');
+          JS
