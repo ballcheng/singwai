@@ -1,0 +1,50 @@
+name: DEV history selector scope regression
+on:
+  push:
+    branches: [qa/history-scope-fix-v2.1.6.1]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          node <<'JS'
+          const fs=require('fs'),cp=require('child_process'),assert=require('assert/strict'),vm=require('vm');
+          const path='epl-v21-dev/index.html',base='e83676f72074107112d77d7f386f0987cdcad116',h=fs.readFileSync(path,'utf8'),old=cp.execFileSync('git',['show',base+':'+path],{encoding:'utf8'});
+          for(const [,attrs,body] of h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)){const p='/tmp/check.'+(attrs.includes('module')?'mjs':'cjs');fs.writeFileSync(p,body);cp.execFileSync('node',['--check',p])}
+          console.log('PASS syntax');
+          const cut=(s,a,b)=>{const i=s.indexOf(a),j=s.indexOf(b,i+1);assert(i>=0&&j>i,a+' '+b);return s.slice(i,j)};
+          const helpers=cut(h,'function compactChoice(','function historySelect(');
+          assert.equal(helpers,cut(old,'function compactChoice(','function teamProfileWheel('));
+          assert.equal(h.replace(helpers,'').replace('function teamProfileWheel(',helpers+'function teamProfileWheel(').replaceAll('2.1.6.1','2.1.6'),old);
+          assert(h.indexOf('function compactChoice(')<h.indexOf('function renderHistoryPage('));assert(h.indexOf('function compactSeason(')<h.indexOf('\ntry{\n// UI helpers'));
+          console.log('PASS exact helper relocation; no changes to wheel, analytics or history calculations');
+          // Exercise actual outer-scope archive renderers using a complete synthetic archive.
+          const players=['P1','P2','P3','P4','P5','P6','P7','P8'],seasons=['24/25','25/26'];
+          const raw={version:1,seasons:[['','Season'],...seasons.map(s=>['',s])],win:[['項目','','',...players,'Season']],scores:[['賽週','精選','','','','聲威Legend','','分數','','Season','Game']]};
+          const net=[70,30,10,-22,-22,-22,-22,-22];
+          for(const s of seasons){for(const g of ['Game 1','Game 2','Game 3','Game 4','Game 5','Final'])raw.win.push(['估波膽 ('+g+')',50,'彩金',...net,s]);raw.win.push(['估波膽私了',5,'彩金',...players.map(()=>0),s],['TOTAL',0,'彩金',...net.map(x=>x*6),s]);
+          for(let w=1;w<=38;w++)for(let g=1;g<=3;g++)for(let i=0;i<8;i++)raw.scores.push([w,g,'A v B','2:1','2 / 8',players[i],i===7?'0:2':'2:1',8-i,'',s,Math.min(5,Math.ceil(w/8))]);}
+          class E{constructor(t){this.tag=t;this.children=[];this.attrs={};this.dataset={};this.isConnected=true;this.style={setProperty(){}};this.classList={add(){},remove(){},toggle(){}};this.listeners={};this.textContent='';this.className=''}append(...a){this.children.push(...a)}prepend(...a){this.children.unshift(...a)}replaceChildren(...a){this.children=a}setAttribute(k,v){this.attrs[k]=String(v)}addEventListener(k,f){(this.listeners[k]??=[]).push(f)}click(){for(const f of this.listeners.click||[])f({target:this})}}
+          const find=(e,p)=>p(e)?e:(e.children||[]).map(x=>typeof x==='object'&&x?find(x,p):null).find(Boolean);
+          function setup(src){
+           const root=new E('div'),warnings=[],ctx={snapshot:{historyData:raw},historyView:'champions',historySeason:'',historyStage:'final',historyHonourScope:'all',historyTrendMetric:'rank',historyScorePlayer:'',historyScoreWeek:'all',historyScoreLimit:12,archiveHunterStage:'final',archiveHunterSeason:'all',archiveHunterMode:'hda',archiveHunterSort:'max',archiveHunterPlayer:'all',archiveMoneySeason:'all',archiveMoneyMetric:'total',archiveMoneyPlayer:'',busy:false,saving:false,pending:null,needsReload:false,document:{createElement:t=>new E(t),createElementNS:(ns,t)=>new E(t),querySelectorAll:()=>[],getElementById:()=>root},$:()=>root,console:{warn:(...x)=>warnings.push(x)},requestAnimationFrame:()=>{},picture:()=>null,resultNode:m=>{const e=new E('strong');e.textContent=m.result;return e},sideBar:()=>new E('span')};
+           vm.createContext(ctx);
+           // Deliberately evaluate only the outer archive scope; block-local functions must not leak.
+           const archive=cut(src,'const historyViews=','function resetHistoryNav('),nodeCode=cut(src,'function node(tag,text,cls)','function clear(');
+           vm.runInContext('"use strict";\n'+nodeCode+'\n'+archive,ctx);
+           return {ctx,root,warnings};
+          }
+          const failed=setup(old);failed.ctx.renderHistoryPage();assert.equal(failed.warnings.length,1);assert.equal(failed.warnings[0][2],'ReferenceError');console.log('PASS reproduced original champions ReferenceError in outer scope');
+          const {ctx,root,warnings}=setup(h);
+          for(const [tab,cls] of [['champions','prize-podium archive-podium'],['honours','archive-table'],['scores','archive-trend-wrap'],['hunter','hunter-body archive-hunter-page'],['money','archive-money-rank']]){
+           ctx.historyView=tab;ctx.renderHistoryPage();assert.equal(warnings.length,0,JSON.stringify(warnings));assert(find(root,e=>e.className===cls),tab+' missing content '+cls);
+           if(['champions','scores','money'].includes(tab)){const button=find(root,e=>e.attrs?.['aria-label']==='24/25'&&e.tag==='button');assert(button,tab+' missing season chip');button.click();assert.equal(warnings.length,0,JSON.stringify(warnings));assert.equal(tab==='money'?ctx.archiveMoneySeason:ctx.historySeason,'24/25');assert(find(root,e=>e.attrs?.['aria-label']==='24/25'&&e.attrs['aria-pressed']==='true'));}
+          }
+          console.log('PASS all five actual archive renderers with complete synthetic data; season chips and selection rerenders');
+          const diff=cp.execFileSync('git',['diff','--name-only',base,'HEAD'],{encoding:'utf8'}).trim().split('\n');assert(diff.every(x=>[path,'epl-v21-dev/version.json','.github/workflows/qa-history-scope.yml'].includes(x)));assert.equal(JSON.parse(fs.readFileSync('epl-v21-dev/version.json')).version,'2.1.6.1');assert(h.includes('const PROD_RC3_WRITE_RELEASE=false;'));console.log('PASS DEV isolation and read-only guard');
+          JS
