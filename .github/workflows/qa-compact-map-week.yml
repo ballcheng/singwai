@@ -1,0 +1,29 @@
+name: DEV compact map toolbar QA
+on:
+  push:
+    branches: [qa/compact-map-week-v2.1.5.1]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          node <<'JS'
+          const fs=require('fs'),cp=require('child_process'),assert=require('assert/strict');
+          const path='epl-v21-dev/index.html',base='d5e5d8310cefe22998869b14885d4b64fe6b2519',h=fs.readFileSync(path,'utf8'),old=cp.execFileSync('git',['show',base+':'+path],{encoding:'utf8'});
+          for(const [,attrs,body] of h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)){const p='/tmp/check.'+(attrs.includes('module')?'mjs':'cjs');fs.writeFileSync(p,body);cp.execFileSync('node',['--check',p])}console.log('PASS syntax');
+          const normalized=h.replaceAll('2.1.5.1','2.1.5').replace("[['week','本週'],['season','全季']]", "[['week','本週球場'],['season','全季球場']]").replace("b.setAttribute('aria-label',label+'球場');","").replace(/\.stadium-toolbar\{flex-wrap:wrap;align-items:center;gap:5px\}[\s\S]*?(?=\.coach-week-select>\.week-picker)/,'.stadium-toolbar{flex-wrap:wrap}.stadium-toolbar>.week-picker{flex:1 1 100%;max-width:360px}\n');
+          assert.equal(normalized,old);console.log('PASS only intended map layout, labels and version changes');
+          const cut=(s,a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)));
+          const source=cut(h,'function weekPickerValues(','function renderFixtureWeekPicker(');
+          const css=[...h.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map(m=>m[1]).join('\n');
+          const browser=['google-chrome','google-chrome-stable','chromium'].find(b=>{try{cp.execFileSync(b,['--version'],{stdio:'ignore'});return true}catch{return false}});assert(browser);
+          const script='const node=(t,x,c)=>{const e=document.createElement(t);if(x!==undefined)e.textContent=x;if(c)e.className=c;return e};let busy=false,saving=false,pending=null,needsReload=false,appWeek=15;'+source+';const bar=document.querySelector(".stadium-toolbar"),r=weekPicker("地圖賽週",weekPickerAll(),15,()=>{});bar.append(r);let out=[];for(const width of [220,260,280,300,320,360,390,768]){bar.style.width=width+"px";for(const theme of ["light","dark"]){document.documentElement.dataset.theme=theme;const a=bar.getBoundingClientRect(),s=bar.firstElementChild.getBoundingClientRect(),p=r.getBoundingClientRect(),t=r.querySelector(".week-picker-track").getBoundingClientRect(),b=r.querySelector(".week-picker-current").getBoundingClientRect();out.push({width,theme,single:Math.abs(s.top-p.top)<3,contained:p.right<=a.right+1&&s.right<=a.right+1,track:t.width,center:b.width,height:a.height});}}document.getElementById("result").textContent=JSON.stringify(out);';
+          const html='<!doctype html><html><head><meta charset="utf-8"><style>'+css+'\nbody{margin:0;padding:0}.stadium-toolbar{box-sizing:border-box}</style></head><body><main><div class="stadium-toolbar"><div class="stadium-scope"><button aria-pressed="true">本週</button><button aria-pressed="false">全季</button></div></div></main><pre id="result">PENDING</pre><script>'+script+'</script></body></html>';
+          fs.writeFileSync('/tmp/map-toolbar.html',html);const dump=cp.execFileSync(browser,['--headless','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--window-size=900,900','--virtual-time-budget=2500','--dump-dom','file:///tmp/map-toolbar.html'],{encoding:'utf8',stdio:['ignore','pipe','ignore']});const m=dump.match(/<pre id="result">([^<]+)<\/pre>/);assert(m&&m[1]!=='PENDING');const a=JSON.parse(m[1]);console.log(JSON.stringify(a));for(const x of a){assert(x.contained&&x.track>=100&&x.center>=34,JSON.stringify(x));if(x.width>=280)assert(x.single&&x.height<=40,JSON.stringify(x));if(x.width===220)assert(!x.single,JSON.stringify(x))}console.log('PASS one row on normal widths, automatic narrow fallback, both themes');
+          assert(h.includes("const PROD_RC3_WRITE_RELEASE=false;"));assert.equal(JSON.parse(fs.readFileSync('epl-v21-dev/version.json')).version,'2.1.5.1');const diff=cp.execFileSync('git',['diff','--name-only',base,'HEAD'],{encoding:'utf8'}).trim().split('\n');assert(diff.every(p=>[path,'epl-v21-dev/version.json','.github/workflows/qa-compact-map-week.yml'].includes(p)));console.log('PASS DEV isolation and write guards');
+          JS
