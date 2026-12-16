@@ -1,0 +1,31 @@
+name: DEV player layout regression
+on:
+  push:
+    branches: [qa/player-layout-v2.1.4.1]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          node <<'JS'
+          const fs=require('fs'),cp=require('child_process'),assert=require('assert/strict');
+          const path='epl-v21-dev/index.html',base='f0d96bc57abe1adba1ed49ecf6403bd12c2986b1',h=fs.readFileSync(path,'utf8'),old=cp.execFileSync('git',['show',base+':'+path],{encoding:'utf8'});
+          for(const [,attrs,body] of h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)){const p='/tmp/check.'+(attrs.includes('module')?'mjs':'cjs');fs.writeFileSync(p,body);cp.execFileSync('node',['--check',p])}
+          console.log('PASS syntax');
+          const cut=(s,a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)));
+          for(const [a,b] of [['function playerQuickSelector(','function statsCompareControl('],['function renderSide(','function renderSideSafe('],['function teamWheelGrid(','function renderTeamProfile(']])assert.equal(cut(h,a,b),cut(old,a,b));
+          assert(h.includes("select.querySelector('.player-quick-head').append(totals);summary.append(select);controls.append(summary);"));
+          const normalized=h.replaceAll('2.1.4.1','2.1.4').replace("select.querySelector('.player-quick-head').append(totals);summary.append(select);controls.append(summary);","summary.append(select,totals);controls.append(summary);").replace(/\n\/\* Keep the result filter on its own readable row; combine player name and total above icons\. \*\/[\s\S]*?(?=<\/style><\/head>)/,'');
+          assert.equal(normalized,old);console.log('PASS only intended layout and version changes; all selection and calculation logic unchanged');
+          const css=[...h.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map(m=>m[1]).join('\n');
+          const browser=['google-chrome','google-chrome-stable','chromium'].find(b=>{try{cp.execFileSync(b,['--version'],{stdio:'ignore'});return true}catch{return false}});assert(browser);
+          const script='const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};const names=["榮","Tico","Allen","聲","倫","指藍","狼","水"],distPlayerNames={"榮":"榮",Tico:"T",Allen:"A","聲":"聲","倫":"倫","指藍":"藍","狼":"狼","水":"水"};'+cut(h,'function playerSelectorIcon(','function statsCompareControl(')+cut(h,'function sideSelect(','function sideAmount(')+';const rank=document.querySelector("#scoreControls"),summary=node("div",undefined,"score-player-summary"),p=playerQuickSelector("名家",names,"Allen",()=>{}),total=node("div",undefined,"score-player-total-group");total.append(node("strong","227.67 分","score-player-total"),node("button","ⓘ","ux-info"));p.querySelector(".player-quick-head").append(total);summary.append(p);rank.append(summary);const f=document.querySelector(".side-history-filters"),q=playerQuickSelector("名家",["all",...names],"all",()=>{});let chosen="";const result=sideSelect("結果",[["all","所有紀錄"],["transfer","有派彩"],["refund","退款"]],"all",v=>chosen=v);f.append(q,result);const r=[];for(const width of [320,360,390,768]){document.querySelector("main").style.width=width+"px";for(const theme of ["light","dark"]){document.documentElement.dataset.theme=theme;const a=p.querySelector(".player-quick-current").getBoundingClientRect(),b=total.getBoundingClientRect(),c=q.getBoundingClientRect(),d=result.getBoundingClientRect(),e=f.getBoundingClientRect();r.push({width,theme,aligned:Math.abs((a.top+a.bottom)/2-(b.top+b.bottom)/2)<2,below:d.top>=c.bottom-1,contained:d.right<=e.right+1&&d.left>=e.left-1,visible:d.width>120,options:result.options.length,icons:q.querySelectorAll(".player-quick-choice").length})}}result.value="refund";result.dispatchEvent(new Event("change"));document.querySelector("#qa-result").textContent=JSON.stringify({r,chosen});';
+          const html='<!doctype html><html data-theme="light"><head><meta charset="utf-8"><style>'+css+'\nbody{margin:0;padding:0}main{box-sizing:border-box;max-width:none!important;padding:12px!important;margin:0!important}#scoreControls,.side-history-filters{box-sizing:border-box}</style></head><body><main><div id="scoreControls"></div><div class="side-filters side-history-filters"></div></main><pre id="qa-result">PENDING</pre><script>'+script+'</script></body></html>';
+          fs.writeFileSync('/tmp/player-layout.html',html);const dump=cp.execFileSync(browser,['--headless','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--window-size=900,900','--virtual-time-budget=2500','--dump-dom','file:///tmp/player-layout.html'],{encoding:'utf8',stdio:['ignore','pipe','ignore']});const m=dump.match(/<pre id="qa-result">([^<]+)<\/pre>/);assert(m&&m[1]!=='PENDING');const r=JSON.parse(m[1]);console.log(JSON.stringify(r));for(const x of r.r){assert(x.aligned&&x.below&&x.contained&&x.visible,JSON.stringify(x));assert.equal(x.options,3);assert.equal(x.icons,8)}assert.equal(r.chosen,'refund');console.log('PASS browser layout at 320/360/390/768px container widths in both themes and result filter event');
+          assert(h.includes("const PROD_RC3_WRITE_RELEASE=false;"));assert.equal(JSON.parse(fs.readFileSync('epl-v21-dev/version.json')).version,'2.1.4.1');const diff=cp.execFileSync('git',['diff','--name-only',base,'HEAD'],{encoding:'utf8'}).trim().split('\n');assert(diff.every(p=>[path,'epl-v21-dev/version.json','.github/workflows/qa-player-layout.yml'].includes(p)));console.log('PASS DEV isolation and write guards');
+          JS
