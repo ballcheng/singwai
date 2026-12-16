@@ -1,0 +1,30 @@
+name: T07 compatibility and animation QA
+on:
+  push:
+    branches: [qa/t07-compatibility-v2161]
+permissions:
+  contents: read
+jobs:
+  compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.56.1 leaflet@1.9.4
+      - if: matrix.engine == 'webkit'
+        run: npx playwright install --with-deps webkit
+      - run: node qa/t07-compatibility.cjs
+        env:
+          QA_ENGINE: ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: t07-compat-${{ matrix.engine }}
+          path: t07-results.json
